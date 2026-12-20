@@ -274,7 +274,24 @@
   .opt-chip { padding: 6px 10px; border-radius: 10px; border: 2px solid var(--border); background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--ink); }
   .opt-chip.active { border-color: var(--accent); background: #ffe8db; color: #9e2d16; }
 
-  /* Upgrades */
+  /* Split Day-End Shop: Left Equipment, Right Perks */
+  .shop-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 16px; text-align: left; }
+  @media (max-width: 660px) { .shop-split { grid-template-columns: 1fr; } }
+  .shop-col {
+    background: var(--panel-2); border: 2px solid #dfcaa8; border-radius: 18px; padding: 11px;
+  }
+  .shop-col h4 {
+    margin: 0 0 8px; font-size: 13px; text-align: center; text-transform: uppercase;
+    letter-spacing: 0.05em; color: #5c3f26;
+  }
+  .shop-col .card-grid { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+  .shop-col .upgrade-card {
+    flex-direction: row; align-items: center; text-align: left; padding: 9px 11px; gap: 10px;
+  }
+  .shop-col .upgrade-card .u-icon { font-size: 26px; flex-shrink: 0; }
+  .shop-col .upgrade-card .u-body { flex: 1; min-width: 0; }
+  .shop-col .upgrade-card .u-price { margin: 0; flex-shrink: 0; }
+  .upgrade-card.risky { border-color: #d96b43; background: #fff4ee; }
   .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin: 14px 0 18px; }
   .upgrade-card { border: 2px solid var(--border); background: #fff; border-radius: 16px; padding: 14px; text-align: center; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
   .upgrade-card:hover { transform: translateY(-3px); border-color: var(--gold); }
@@ -289,6 +306,96 @@
   .stat-box .val { font-size: 22px; font-weight: 900; color: #362015; }
   .stat-box .lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); }
   .day-banner { display: inline-block; background: #ffe3b8; color: #8c4d0f; padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; margin-bottom: 6px; }
+
+  /* Fullscreen & Mobile Landscape Optimization */
+  html, body, #app { height: 100dvh; }
+  #rotateHint {
+    position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+    background: rgba(34, 22, 14, 0.92); color: #ffe5b8; border: 1.5px solid #e6a325;
+    border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 800;
+    z-index: 25; display: none; align-items: center; gap: 8px; white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+  }
+  #rotateHint button {
+    border: none; background: var(--accent); color: #fff; border-radius: 999px;
+    padding: 4px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  #rotateHint .rh-close { background: transparent; color: #ffd9a8; padding: 2px 5px; font-size: 13px; }
+  @media (max-width: 700px) and (orientation: portrait) {
+    #rotateHint.eligible { display: flex; }
+  }
+  @media (orientation: landscape) and (max-height: 540px) {
+    #hud { padding: 3px 8px; gap: 4px; flex-wrap: nowrap; overflow-x: auto; }
+    .hud-pill { padding: 2px 7px; font-size: 11px; }
+    .hud-btn { padding: 3px 7px; font-size: 11px; }
+    .dpad { grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(3, 44px); gap: 3px; }
+    .action-pad button { width: 64px; height: 64px; font-size: 11px; }
+    .action-pad button.dash { width: 50px; height: 50px; font-size: 10.5px; }
+    #recipeBar { bottom: 6px; left: 50%; transform: translateX(-50%); max-width: 60%; justify-content: center; gap: 4px; }
+    .recipe-chip { padding: 2px 7px; font-size: 10.5px; }
+    #practiceGuide { width: 196px; padding: 7px 9px; font-size: 10.5px; top: 6px; right: 6px; }
+    .modal { padding: 14px; max-height: 94dvh; border-radius: 18px; }
+    #arrangeBanner { top: 6px; padding: 3px 10px; font-size: 11px; }
+  }
+
+  /* Wireframe-inspired Main Menu Layout */
+  .menu-modal { max-width: 820px; padding: 18px 20px; }
+  .menu-top-grid {
+    display: grid; grid-template-columns: 235px 1fr; gap: 16px;
+    align-items: stretch; margin-bottom: 14px;
+  }
+  @media (max-width: 660px) {
+    .menu-top-grid { grid-template-columns: 1fr; }
+  }
+  .save-slots-box {
+    border: 3px solid #2f7ec4; background: #f2f8ff; border-radius: 18px;
+    padding: 10px; display: flex; flex-direction: column; gap: 7px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+  }
+  .save-slots-title {
+    font-size: 11.5px; font-weight: 900; color: #1f558a;
+    text-transform: uppercase; letter-spacing: 0.06em; text-align: center;
+  }
+  .save-slot {
+    position: relative; text-align: left; border: 2px solid #b6d2ee;
+    background: #fff; border-radius: 12px; padding: 8px 10px; cursor: pointer;
+    transition: transform .1s, border-color .15s, background .15s; color: var(--ink);
+  }
+  .save-slot:hover { transform: translateY(-1px); border-color: #2f7ec4; }
+  .save-slot.active {
+    border-color: #2f7ec4; background: #dfeeff;
+    box-shadow: 0 4px 12px rgba(47, 126, 196, 0.2);
+  }
+  .save-slot .ss-head { display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 13px; }
+  .save-slot .ss-meta { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+  .save-slot .ss-del {
+    position: absolute; top: 6px; right: 6px; border: none; background: #ffe0db;
+    color: #a82e1d; border-radius: 7px; width: 20px; height: 20px; font-size: 11px;
+    font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .menu-info-box {
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; background: linear-gradient(180deg, #fffaf2 0%, #f8ebd7 100%);
+    border: 2px solid #e3c8a6; border-radius: 18px; padding: 14px 18px;
+  }
+  .menu-info-box .title-hero { margin-bottom: 10px; }
+  .menu-info-box .title-hero h1 { font-size: clamp(34px, 5vw, 50px); }
+  .menu-info-box .title-hero p { font-size: 13.5px; margin-top: 6px; max-width: 420px; }
+  .theme-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 5px; }
+  .theme-chip {
+    border: 2px solid var(--border); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 800;
+    cursor: pointer; transition: transform .1s, border-color .15s, background .15s;
+  }
+  .theme-chip:hover { transform: translateY(-1px); }
+  .theme-chip.active { border-color: var(--accent); background: #ffe7d6; color: #9c2b14; }
+  .menu-mid-section {
+    background: var(--panel-2); border: 2px solid #e0c7a8; border-radius: 18px;
+    padding: 12px; margin-bottom: 14px;
+  }
+  .menu-mid-section .player-count-row { margin-bottom: 10px; }
+  .menu-mid-section .controls-box { margin-bottom: 0; background: rgba(255,255,255,0.65); padding: 8px 10px; }
+  .recipe-tabs-row { display: flex; gap: 6px; justify-content: center; margin: 6px 0 8px; flex-wrap: wrap; }
 </style>
 </head>
 <body>
@@ -306,6 +413,7 @@
       <button class="hud-btn" id="btnArrange" title="Tezgah ve masaları taşı">🔧 Düzenle</button>
       <button class="hud-btn" id="btnRecipesTop">📖 Tarifler</button>
       <button class="hud-btn" id="btnCustomizeTop">👒 Şefler</button>
+      <button class="hud-btn" id="btnFullscreen" title="Tam Ekran (Yatay)">⛶</button>
       <button class="hud-btn" id="btnTouchToggle" title="Dokunmatik">🎮</button>
       <button class="hud-btn" id="btnPause">⏸️</button>
       <button class="hud-btn" id="btnMute">🔊</button>
@@ -316,7 +424,12 @@
   <main id="stage">
     <canvas id="gameCanvas"></canvas>
 
-    <div id="arrangeBanner">🔧 Düzenleme: Tezgah veya masaya tıkla, boş bir kareye bırak! · <span id="prepHintText"></span></div>
+    <div id="arrangeBanner">🔧 Düzenleme: Eşyaya tıkla veya E ile sırtla, boş kareye bırak! · <span id="prepHintText"></span></div>
+    <div id="rotateHint">
+      <span>📱 Yatay oynarken daha rahat!</span>
+      <button id="btnRotateFullscreen">⛶ Tam Ekran</button>
+      <button class="rh-close" id="btnRotateClose" aria-label="Kapat">✕</button>
+    </div>
 
     <aside id="practiceGuide" class="hidden">
       <h4>
@@ -341,40 +454,66 @@
       </div>
     </div>
 
-    <!-- Main Menu -->
+    <!-- Main Menu (3-Slot Save + Info + Players/Controls + Entry Buttons) -->
     <div class="overlay" id="menuOverlay">
-      <div class="modal">
-        <div class="title-hero">
-          <div class="logo-crest">🍔 &nbsp; Sıcak Mutfak · Co-op Macera &nbsp; 🍽️</div>
-          <h1>Tabak<span>la!</span></h1>
-          <p>Arkadaşlarınla birlikte yemek hazırla, masaları düzenle ve gün geçtikçe hızlanan restoranda rekor kır.</p>
+      <div class="modal menu-modal">
+        <div class="menu-top-grid">
+          <div class="save-slots-box">
+            <div class="save-slots-title">💾 Kayıt Bölümleri</div>
+            <div id="saveSlotsList" style="display:flex;flex-direction:column;gap:7px;"></div>
+          </div>
+
+          <div class="menu-info-box">
+            <div class="title-hero">
+              <div class="logo-crest">🍔 🍕 🍲 🥪 &nbsp; Sıcak Mutfak</div>
+              <h1>Tabak<span>la!</span></h1>
+              <p>Arkadaşlarınla yemek hazırla, masaları düzenle ve her gün sonunda otomatik kaydolan restoranda rekor kır.</p>
+            </div>
+            <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Mutfak Menüsü</div>
+            <div class="theme-row" id="menuThemeRow">
+              <button class="theme-chip active" data-theme="burger">🍔 Burger</button>
+              <button class="theme-chip" data-theme="pizza">🍕 Pizza</button>
+              <button class="theme-chip" data-theme="corba">🍲 Çorba</button>
+              <button class="theme-chip" data-theme="sandvic">🥪 Sandviç</button>
+              <button class="theme-chip" data-theme="mixed">🍽️ Karışık</button>
+            </div>
+            <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:9px;">Oynanacak Gün Sayısı</div>
+            <div class="theme-row" id="maxDaysRow">
+              <button class="theme-chip active" data-md="5">📅 5 Gün</button>
+              <button class="theme-chip" data-md="10">📅 10 Gün</button>
+              <button class="theme-chip" data-md="15">📅 15 Gün</button>
+            </div>
+          </div>
         </div>
 
-        <div style="text-align:center;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:0.06em;">
-          Oyuncu Sayısı (1–4 Kişi)
-        </div>
-        <div class="player-count-row">
-          <button class="pc-btn" data-pc="1"><div class="pc-icons">👨‍🍳</div><div class="pc-label">1 Kişi</div></button>
-          <button class="pc-btn active" data-pc="2"><div class="pc-icons">👩‍🍳👨‍🍳</div><div class="pc-label">2 Kişi</div></button>
-          <button class="pc-btn" data-pc="3"><div class="pc-icons">👨‍🍳👩‍🍳🧑‍🍳</div><div class="pc-label">3 Kişi</div></button>
-          <button class="pc-btn" data-pc="4"><div class="pc-icons">4× 🧑‍🍳</div><div class="pc-label">4 Kişi</div></button>
-        </div>
+        <div class="menu-mid-section">
+          <div style="text-align:center;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:0.06em;">
+            Kişi Sayısı ve Kontrol Simgeleri
+          </div>
+          <div class="player-count-row">
+            <button class="pc-btn" data-pc="1"><div class="pc-icons">👨‍🍳</div><div class="pc-label">1 Kişi</div></button>
+            <button class="pc-btn active" data-pc="2"><div class="pc-icons">👩‍🍳👨‍🍳</div><div class="pc-label">2 Kişi</div></button>
+            <button class="pc-btn" data-pc="3"><div class="pc-icons">👨‍🍳👩‍🍳🧑‍🍳</div><div class="pc-label">3 Kişi</div></button>
+            <button class="pc-btn" data-pc="4"><div class="pc-icons">4× 🧑‍🍳</div><div class="pc-label">4 Kişi</div></button>
+          </div>
 
-        <div class="controls-box">
-          <div><h4>Şef 1</h4><span class="kbd">WASD</span> + <span class="kbd">E</span> / <span class="kbd">Space</span></div>
-          <div><h4>Şef 2</h4><span class="kbd">Oklar</span> + <span class="kbd">Enter</span> / <span class="kbd">K</span></div>
-          <div><h4>Şef 3</h4><span class="kbd">IJKL</span> + <span class="kbd">U</span></div>
-          <div><h4>Şef 4</h4><span class="kbd">TFGH</span> + <span class="kbd">R</span></div>
+          <div class="controls-box">
+            <div><h4>🎮 Şef 1</h4><span class="kbd">WASD</span> + <span class="kbd">E</span> / <span class="kbd">Space</span></div>
+            <div><h4>⌨️ Şef 2</h4><span class="kbd">Oklar</span> + <span class="kbd">Enter</span> / <span class="kbd">M</span></div>
+            <div><h4>⌨️ Şef 3</h4><span class="kbd">IJKL</span> + <span class="kbd">U</span></div>
+            <div><h4>⌨️ Şef 4 / Mobil</h4><span class="kbd">TFGH</span> + <span class="kbd">R</span> · 📱 Dokun</div>
+          </div>
         </div>
 
         <div class="btn-row" style="margin-bottom:10px;">
+          <button class="btn btn-primary" id="btnStartDirect">🔥 Gün 1 Hazırlık</button>
           <button class="btn btn-green" id="btnEnterLobby">🏠 Offline Oyna (Lobi)</button>
           <button class="btn btn-secondary" id="btnOpenOnlineInfo">🌐 Online Oda (Şifreli)</button>
         </div>
         <div class="btn-row">
           <button class="btn btn-secondary" id="btnOpenCustom">🎨 Şefler</button>
           <button class="btn btn-secondary" id="btnOpenRecipesMenu">📖 Tarifler</button>
-          <button class="btn btn-primary" id="btnStartDirect">🔥 Gün 1 Hazırlık</button>
+          <button class="btn btn-secondary" id="btnMenuFullscreen">⛶ Tam Ekran</button>
         </div>
       </div>
     </div>
@@ -432,8 +571,15 @@
       <div class="modal">
         <div class="title-hero" style="margin-bottom:10px;">
           <div class="logo-crest">📖 Mutfak Tarif Kitabı</div>
-          <h2 style="margin:0;font-size:26px;">Hamburger Tarifleri</h2>
-          <p>Bir tarife tıkla, lobide sağ üstte adım adım takip et.</p>
+          <h2 style="margin:0;font-size:26px;" id="recipeModalTitle">Yemek Tarifleri</h2>
+          <p>Bir kategori seç ve tarife tıkla; lobide sağ üstte adım adım takip et.</p>
+          <div class="recipe-tabs-row" id="recipeFilterTabs">
+            <button class="theme-chip active" data-rf="all">🍽️ Tümü</button>
+            <button class="theme-chip" data-rf="burger">🍔 Burger</button>
+            <button class="theme-chip" data-rf="pizza">🍕 Pizza</button>
+            <button class="theme-chip" data-rf="corba">🍲 Çorba</button>
+            <button class="theme-chip" data-rf="sandvic">🥪 Sandviç</button>
+          </div>
         </div>
         <div class="recipe-grid" id="recipeGrid"></div>
         <div class="btn-row">
@@ -503,7 +649,16 @@
           <div class="stat-box"><div class="val" id="statTotalCoins">0</div><div class="lbl">Toplam Altın</div></div>
           <div class="stat-box"><div class="val" id="statNextDiff">Orta</div><div class="lbl">Sonraki Gün</div></div>
         </div>
-        <div class="card-grid" id="upgradeGrid"></div>
+        <div class="shop-split" id="shopSplit">
+          <div class="shop-col">
+            <h4>🛠️ Mutfak Eşyaları</h4>
+            <div class="card-grid" id="equipGrid"></div>
+          </div>
+          <div class="shop-col">
+            <h4>⚡ Şef Yetenekleri</h4>
+            <div class="card-grid" id="upgradeGrid"></div>
+          </div>
+        </div>
         <div class="btn-row">
           <button class="btn btn-secondary" id="btnBackLobbyFromDay">🏠 Lobi</button>
           <button class="btn btn-secondary" id="btnCustomFromDay">🎨 Şefler</button>
@@ -532,12 +687,15 @@
     <!-- Pause -->
     <div class="overlay hidden" id="pauseOverlay">
       <div class="modal" style="max-width:440px;text-align:center;">
-        <h2 style="margin:0 0 8px;font-size:26px;">Duraklatıldı</h2>
+        <h2 style="margin:0 0 10px;font-size:26px;">Duraklatıldı</h2>
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button class="btn btn-primary" id="btnResume">▶ Devam Et</button>
+          <button class="btn btn-green" id="btnPauseRestartDay">🔄 Günü Yeniden Başlat</button>
+        </div>
         <div class="btn-row">
           <button class="btn btn-secondary" id="btnPauseLobby">🏠 Lobi</button>
           <button class="btn btn-secondary" id="btnPauseCustom">🎨 Şefler</button>
           <button class="btn btn-secondary" id="btnPauseRecipes">📖 Tarifler</button>
-          <button class="btn btn-primary" id="btnResume">▶ Devam Et</button>
         </div>
       </div>
     </div>
@@ -629,47 +787,241 @@
   let profiles = loadProfiles();
   let activeCustomIdx = 0;
 
-  // --- Upgrades ---
-  const UPGRADES = [
-    { id: 'knife', icon: '🔪', name: 'Hızlı Bıçak', desc: 'Doğrama hızı +%40.', cost: 40 },
-    { id: 'stove', icon: '🔥', name: 'Turbo Ocak', desc: 'Pişirme hızı +%35.', cost: 50 },
-    { id: 'sink', icon: '🫧', name: 'Köpüklü Lavabo', desc: 'Yıkama hızı +%50.', cost: 35 },
-    { id: 'shoes', icon: '👟', name: 'Şef Ayakkabısı', desc: 'Hareket hızı +%18.', cost: 45 },
-    { id: 'tea', icon: '🍵', name: 'Sabır Çayı', desc: 'Müşteri sabrı +%25.', cost: 40 },
-    { id: 'tray', icon: '🪙', name: 'Gümüş Tepsi', desc: 'Sipariş başı +6 altın.', cost: 55 },
-    { id: 'pan', icon: '🍳', name: 'Yanmaz Tava', desc: 'Yanma süresi +%55.', cost: 45 },
+  // --- Shop: Equipment (Left) & Character Perks (Right) ---
+  const SHOP_EQUIPMENT = [
+    { id: 'eq_counter', type: 'counter', icon: '🟫', name: 'Tezgah', desc: 'Malzeme bırakmak için ekstra tezgah.', cost: 35 },
+    { id: 'eq_table', type: 'table', icon: '🪑', name: 'Müşteri Masası', desc: 'Aynı anda daha fazla müşteri ağırlatır.', cost: 55 },
+    { id: 'eq_chop', type: 'chop', icon: '🔪', name: 'Kesme Tahtası', desc: 'Paralel doğrama için ikinci tahta.', cost: 50 },
+    { id: 'eq_stove', type: 'stove', icon: '🔥', name: 'Ocak / Fırın', desc: 'Aynı anda daha fazla yemek pişir.', cost: 75 },
+    { id: 'eq_mop', type: 'mop_stand', icon: '🧹', name: 'Vileda (Paspas)', desc: 'Yerdeki pislikleri süper hızlı temizler.', cost: 40 },
+    { id: 'eq_plates', type: 'extra_plates', icon: '🍽️', name: '+2 Tabak', desc: 'Günlük tabak limitini 2 artırır.', cost: 45 },
   ];
 
-  // --- Recipes ---
+  const UPGRADES = [
+    { id: 'knife', icon: '🔪', name: 'Hızlı Bıçak', desc: 'Doğrama hızı +%40.', cost: 65 },
+    { id: 'stove', icon: '🔥', name: 'Turbo Ocak', desc: 'Pişirme hızı +%35.', cost: 95 },
+    { id: 'sink', icon: '🫧', name: 'Köpüklü Lavabo', desc: 'Yıkama hızı +%45.', cost: 60 },
+    { id: 'shoes', icon: '👟', name: 'Şef Ayakkabısı', desc: 'Hareket hızı +%18 (temiz).', cost: 75 },
+    { id: 'fastMessy', icon: '💨', name: 'Hızlı Ayak (Riskli!)', desc: 'Hız +%30, AMA koşarken pislik saçar ve lekeleri yayar!', cost: 85, risky: true },
+    { id: 'mopPro', icon: '✨', name: 'Usta Paspas', desc: 'Yer temizleme hızı +%80.', cost: 70 },
+    { id: 'tea', icon: '🍵', name: 'Sabır Çayı', desc: 'Müşteri sabrı +%25.', cost: 70 },
+    { id: 'tray', icon: '🪙', name: 'Gümüş Tepsi', desc: 'Sipariş başı +7 altın bahşiş.', cost: 120 },
+    { id: 'pan', icon: '🍳', name: 'Yanmaz Tava', desc: 'Yanma süresi +%55.', cost: 80 },
+  ];
+
+  // --- Recipes (Burger + Pizza + Çorba + Sandviç) ---
   const RECIPES = [
+    // Burger
     {
-      id: 'plain', name: 'Sade Burger', minDay: 1, price: 18,
+      id: 'plain', category: 'burger', name: 'Sade Burger', minDay: 1, price: 18,
       needs: ['bun', 'cooked_patty'], icon: '🍔',
       steps: ['Köfte al, ocakta pişir.', 'Ekmek + pişmiş köfteyi tabakta birleştir.', 'Masaya servis et!'],
     },
     {
-      id: 'lettuce', name: 'Marullu', minDay: 2, price: 24,
+      id: 'lettuce', category: 'burger', name: 'Marullu Burger', minDay: 2, price: 24,
       needs: ['bun', 'cooked_patty', 'chopped_lettuce'], icon: '🥬🍔',
       steps: ['Köfteyi ocakta pişir.', 'Marulu tahtada doğra.', 'Ekmek + köfte + marul tabakta birleştir.'],
     },
     {
-      id: 'tomato', name: 'Klasik', minDay: 3, price: 28,
+      id: 'tomato', category: 'burger', name: 'Klasik Burger', minDay: 3, price: 28,
       needs: ['bun', 'cooked_patty', 'chopped_tomato'], icon: '🍅🍔',
       steps: ['Köfteyi pişir.', 'Domatesi tahtada doğra.', 'Ekmek + köfte + domates servis et.'],
     },
     {
-      id: 'cheese', name: 'Cheeseburger', minDay: 4, price: 32,
+      id: 'cheese', category: 'burger', name: 'Cheeseburger', minDay: 4, price: 32,
       needs: ['bun', 'cooked_patty', 'chopped_cheese'], icon: '🧀🍔',
       steps: ['Köfteyi pişir.', 'Peyniri tahtada dilimle.', 'Ekmek + köfte + peynir servis et.'],
     },
     {
-      id: 'deluxe', name: 'Delüks', minDay: 5, price: 42,
+      id: 'deluxe', category: 'burger', name: 'Delüks Burger', minDay: 5, price: 42,
       needs: ['bun', 'cooked_patty', 'chopped_lettuce', 'chopped_tomato', 'chopped_cheese'], icon: '👑🍔',
       steps: ['Köfteyi pişir.', 'Marul, domates ve peyniri doğra.', 'Hepsini ekmekle tabakta birleştir.'],
     },
+    // Pizza
+    {
+      id: 'margarita', category: 'pizza', name: 'Margarita Pizza', minDay: 1, price: 22,
+      needs: ['baked_dough', 'sauce', 'chopped_cheese'], icon: '🍕',
+      steps: ['Hamuru al, ocakta pişir.', 'Peyniri kesme tahtasında dilimle.', 'Pişmiş hamur + sos + dilim peyniri tabakta birleştir!'],
+    },
+    {
+      id: 'sucuklu', category: 'pizza', name: 'Sucuklu Pizza', minDay: 2, price: 30,
+      needs: ['baked_dough', 'sauce', 'chopped_cheese', 'chopped_sucuk'], icon: '🍕🥩',
+      steps: ['Hamuru ocakta pişir.', 'Peynir ve sucuğu kesme tahtasında dilimle.', 'Pişmiş hamur + sos + peynir + sucuğu tabakta birleştir.'],
+    },
+    {
+      id: 'sebzeli', category: 'pizza', name: 'Sebzeli Pizza', minDay: 3, price: 34,
+      needs: ['baked_dough', 'sauce', 'chopped_cheese', 'chopped_tomato', 'chopped_lettuce'], icon: '🍕🌿',
+      steps: ['Hamuru ocakta pişir.', 'Peynir, domates ve marulu tahtada doğra.', 'Pişmiş hamur + sos + peynir + domates + marulu tabakta birleştir.'],
+    },
+    // Çorba (Tencere + Lavabodan Su + Ocakta Pişir!)
+    {
+      id: 'tomato_soup', category: 'corba', name: 'Domates Çorbası', minDay: 1, price: 24,
+      needs: ['hot_soup'], icon: '🍲',
+      steps: ['Boş tencereyi al, lavaboda su doldur.', 'Domatesi tahtada doğra ve tencereye at.', 'Tencereyi ocakta pişir, tabakla servis et!'],
+    },
+    {
+      id: 'cheese_soup', category: 'corba', name: 'Peynirli Çorba', minDay: 2, price: 30,
+      needs: ['hot_soup', 'chopped_cheese'], icon: '🍲🧀',
+      steps: ['Tencereye lavabodan su doldur, domatesi doğrayıp at.', 'Ocakta pişir, temiz tabağa çorba al.', 'Dilimlenmiş peyniri tabağa ekleyip servis et!'],
+    },
+    {
+      id: 'bread_soup', category: 'corba', name: 'Ekmekli Çorba', minDay: 3, price: 32,
+      needs: ['hot_soup', 'bun'], icon: '🍲🥖',
+      steps: ['Tencereye su + doğranmış domates koy, ocakta pişir.', 'Çorbayı temiz tabağa al.', 'Ekmek ekleyip masaya servis et!'],
+    },
+    // Sandviç (Sandwich — hızlı, ocaksız!)
+    {
+      id: 'cheese_sandwich', category: 'sandvic', name: 'Peynirli Sandviç', minDay: 1, price: 16,
+      needs: ['bun', 'chopped_cheese'], icon: '🥪🧀',
+      steps: ['Peyniri kesme tahtasında dilimle.', 'Ekmek + dilim peyniri tabakta birleştir.', 'Hızlıca servis et!'],
+    },
+    {
+      id: 'fresh_sandwich', category: 'sandvic', name: 'Taze Sandviç', minDay: 2, price: 22,
+      needs: ['bun', 'chopped_lettuce', 'chopped_tomato'], icon: '🥪🥬',
+      steps: ['Marul ve domatesi kesme tahtasında doğra.', 'Ekmek + marul + domatesi tabakta birleştir.', 'Servis et!'],
+    },
+    {
+      id: 'sucuk_sandwich', category: 'sandvic', name: 'Sucuklu Sandviç', minDay: 3, price: 26,
+      needs: ['bun', 'chopped_sucuk', 'chopped_cheese'], icon: '🥪🥩',
+      steps: ['Sucuk ve peyniri kesme tahtasında dilimle.', 'Ekmek + sucuk + peyniri tabakta birleştir.', 'Servis et!'],
+    },
   ];
+  let menuTheme = 'burger'; // 'burger' | 'pizza' | 'corba' | 'sandvic' | 'mixed'
+  let maxDays = 5; // 5 | 10 | 15
+  let recipeFilter = 'all';
   let selectedPracticeRecipeId = 'plain';
   let masteredRecipes = new Set();
+
+  const INGREDIENT_TO_CRATE = {
+    bun: 'crate_bun',
+    raw_patty: 'crate_patty',
+    cooked_patty: 'crate_patty',
+    raw_lettuce: 'crate_lettuce',
+    chopped_lettuce: 'crate_lettuce',
+    raw_tomato: 'crate_tomato',
+    chopped_tomato: 'crate_tomato',
+    raw_cheese: 'crate_cheese',
+    chopped_cheese: 'crate_cheese',
+    raw_dough: 'crate_dough',
+    baked_dough: 'crate_dough',
+    sauce: 'crate_sauce',
+    raw_sucuk: 'crate_sucuk',
+    chopped_sucuk: 'crate_sucuk',
+    hot_soup: 'crate_tomato',
+  };
+
+  function getRequiredCratesForDay(d, theme = menuTheme) {
+    const pool = (theme === 'mixed' ? RECIPES : RECIPES.filter(r => r.category === theme)).filter(r => d >= r.minDay);
+    const set = new Set();
+    for (const r of pool) {
+      for (const ing of r.needs) {
+        const cr = INGREDIENT_TO_CRATE[ing];
+        if (cr) set.add(cr);
+      }
+    }
+    return [...set];
+  }
+
+  function activeThemeRecipes() {
+    if (menuTheme === 'mixed') return RECIPES;
+    return RECIPES.filter(r => r.category === menuTheme);
+  }
+
+  // --- 3-Slot Auto-Save System ---
+  const SAVE_SLOTS_KEY = 'tabakla_saves_v3';
+  let activeSaveSlot = 0; // 0, 1, 2
+  let dayStartSnapshot = null;
+
+  function loadAllSaves() {
+    try {
+      const raw = localStorage.getItem(SAVE_SLOTS_KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr) && arr.length === 3) return arr;
+      }
+    } catch (_) {}
+    return [null, null, null];
+  }
+  function saveAllSaves(arr) {
+    try { localStorage.setItem(SAVE_SLOTS_KEY, JSON.stringify(arr)); } catch (_) {}
+  }
+  function autoSaveGame(nextDayOverride = null) {
+    if (netActive && !netIsHost) return;
+    const saves = loadAllSaves();
+    const layoutData = (state === 'lobby')
+      ? (saves[activeSaveSlot]?.layout || null)
+      : stations.map(s => ({ col: s.col, row: s.row, type: s.type, tableId: s.tableId }));
+    saves[activeSaveSlot] = {
+      day: nextDayOverride !== null ? nextDayOverride : day,
+      coins,
+      lives,
+      totalServed,
+      playerCount,
+      menuTheme,
+      maxDays,
+      maxPlates,
+      pendingEquipment: [...pendingEquipment],
+      mods: { ...mods },
+      masteredRecipes: [...masteredRecipes],
+      layout: layoutData,
+      updatedAt: Date.now(),
+    };
+    saveAllSaves(saves);
+    renderSaveSlotsUI();
+  }
+  function clearSaveSlot(idx) {
+    const saves = loadAllSaves();
+    saves[idx] = null;
+    saveAllSaves(saves);
+    renderSaveSlotsUI();
+    showToast(`Kayıt ${idx + 1} temizlendi.`);
+  }
+  function renderSaveSlotsUI() {
+    const box = document.getElementById('saveSlotsList');
+    if (!box) return;
+    const saves = loadAllSaves();
+    box.innerHTML = '';
+    const themeIcon = (t) => ({ pizza: '🍕', corba: '🍲', sandvic: '🥪', mixed: '🍽️' }[t] || '🍔');
+    for (let i = 0; i < 3; i++) {
+      const sv = saves[i];
+      const btn = document.createElement('div');
+      btn.className = 'save-slot' + (i === activeSaveSlot ? ' active' : '');
+      if (sv) {
+        const dt = new Date(sv.updatedAt || Date.now());
+        const hm = `${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;
+        btn.innerHTML = `<div class="ss-head"><span>Kayıt ${i + 1} · ${themeIcon(sv.menuTheme)}</span></div><div class="ss-meta">Gün ${sv.day}/${sv.maxDays || 5} · ${sv.coins} 🪙 · ${sv.lives}❤️ (${hm})</div><button class="ss-del" title="Kaydı sil" data-del="${i}">✕</button>`;
+      } else {
+        btn.innerHTML = `<div class="ss-head"><span>Kayıt ${i + 1}</span><span style="font-size:11px;color:#3d7ab5;">Boş</span></div><div class="ss-meta">Yeni oyun başlatmak için seç</div>`;
+      }
+      btn.addEventListener('click', (e) => {
+        const del = e.target.closest('[data-del]');
+        if (del) { e.stopPropagation(); clearSaveSlot(Number(del.dataset.del)); sfx.drop(); return; }
+        activeSaveSlot = i;
+        if (sv) {
+          if (sv.menuTheme) { menuTheme = sv.menuTheme; syncThemeButtons(); }
+          if (sv.maxDays) { maxDays = sv.maxDays; syncMaxDaysButtons(); }
+        }
+        renderSaveSlotsUI();
+        sfx.pickup();
+      });
+      box.appendChild(btn);
+    }
+    const startBtn = document.getElementById('btnStartDirect');
+    if (startBtn) {
+      const cur = saves[activeSaveSlot];
+      startBtn.textContent = cur ? `🔥 Gün ${cur.day} Devam` : `🔥 Gün 1 Hazırlık`;
+    }
+  }
+  function syncThemeButtons() {
+    document.querySelectorAll('#menuThemeRow .theme-chip').forEach(b => {
+      b.classList.toggle('active', b.dataset.theme === menuTheme);
+    });
+  }
+  function syncMaxDaysButtons() {
+    document.querySelectorAll('#maxDaysRow .theme-chip').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.md) === maxDays);
+    });
+  }
 
   // --- Balanced Day Config (scales gently with playerCount!) ---
   function getDayConfig(d, pc = playerCount) {
@@ -696,7 +1048,7 @@
       maxQueue: Math.min(4, d === 1 && pc === 1 ? 2 : 4),
     };
   }
-  function availableRecipes(d) { return RECIPES.filter(r => d >= r.minDay); }
+  function availableRecipes(d) { return activeThemeRecipes().filter(r => d >= r.minDay); }
 
   // --- World Grid (12 x 8) ---
   const COLS = 12;
@@ -707,43 +1059,47 @@
     return { col, row, type, item: null, progress: 0, burnProgress: 0, ...extra };
   }
 
-  function defaultRestaurantStations() {
+  function defaultRestaurantStations(theme = menuTheme, d = 1) {
     const st = [];
     const add = (c, r, t, e = {}) => st.push(makeStation(c, r, t, e));
     add(0, 0, 'trash');
-    add(1, 0, 'counter');
-    add(2, 0, 'crate_bun');
-    add(3, 0, 'crate_patty');
-    add(4, 0, 'crate_lettuce');
-    add(5, 0, 'crate_tomato');
-    add(6, 0, 'crate_cheese');
-    add(7, 0, 'counter');
-    add(8, 0, 'stove');
-    add(9, 0, 'stove');
-    add(10, 0, 'counter');
+    const dayCrates = getRequiredCratesForDay(d, theme);
+    // Place only the exact crates needed for Day d along top wall
+    const crateSlots = [[2,0],[3,0],[4,0],[5,0],[6,0],[1,0],[0,1],[0,6]];
+    dayCrates.forEach((cr, i) => {
+      if (i < crateSlots.length) add(crateSlots[i][0], crateSlots[i][1], cr);
+    });
+    const usedKey = (c, r) => st.some(s => s.col === c && s.row === r);
+    // Deliberately compact starter kitchen so buying Tables/Counters/Stoves/Chop feels rewarding!
+    if (!usedKey(1, 0)) add(1, 0, 'counter');
+    if (theme === 'corba' || theme === 'mixed') {
+      add(7, 0, 'pot_rack');
+      add(8, 0, 'stove');
+    } else if (theme !== 'sandvic') {
+      add(8, 0, 'stove');
+    } else {
+      add(8, 0, 'counter');
+    }
     add(11, 0, 'plates');
 
-    add(0, 1, 'counter');
     add(0, 2, 'chop');
-    add(0, 3, 'chop');
-    add(0, 4, 'counter');
     add(0, 5, 'sink');
-    add(0, 6, 'counter');
-    add(0, 7, 'counter');
-
     add(4, 3, 'counter');
-    add(5, 3, 'counter');
 
+    // Start with only 2 customer tables! Buy more at Day End shop!
     add(10, 2, 'table', { tableId: 0 });
-    add(10, 4, 'table', { tableId: 1 });
-    add(8, 5, 'table', { tableId: 2 });
-    add(10, 6, 'table', { tableId: 3 });
+    add(10, 5, 'table', { tableId: 1 });
     return st;
   }
 
-  function loadRestaurantStations() {
+  function loadRestaurantStations(theme = menuTheme) {
+    const saves = loadAllSaves();
+    const sv = saves[activeSaveSlot];
+    if (sv && sv.menuTheme === theme && Array.isArray(sv.layout) && sv.layout.length > 5) {
+      return sv.layout.map(s => makeStation(s.col, s.row, s.type, s.tableId !== undefined ? { tableId: s.tableId } : {}));
+    }
     try {
-      const raw = localStorage.getItem('tabakla_layout_v1');
+      const raw = localStorage.getItem(`tabakla_layout_v3_${theme}`);
       if (raw) {
         const arr = JSON.parse(raw);
         if (Array.isArray(arr) && arr.length > 5) {
@@ -751,12 +1107,13 @@
         }
       }
     } catch (_) {}
-    return defaultRestaurantStations();
+    return defaultRestaurantStations(theme);
   }
   function saveRestaurantLayout() {
     try {
       const data = stations.map(s => ({ col: s.col, row: s.row, type: s.type, tableId: s.tableId }));
-      localStorage.setItem('tabakla_layout_v1', JSON.stringify(data));
+      localStorage.setItem(`tabakla_layout_v3_${menuTheme}`, JSON.stringify(data));
+      autoSaveGame();
     } catch (_) {}
   }
 
@@ -764,11 +1121,41 @@
     const st = [];
     const add = (c, r, t, e = {}) => st.push(makeStation(c, r, t, e));
     add(0, 0, 'trash');
-    add(1, 0, 'crate_bun');
-    add(2, 0, 'crate_patty');
-    add(3, 0, 'crate_lettuce');
-    add(4, 0, 'crate_tomato');
-    add(5, 0, 'crate_cheese');
+    if (menuTheme === 'pizza') {
+      add(1, 0, 'crate_dough');
+      add(2, 0, 'crate_sauce');
+      add(3, 0, 'crate_cheese');
+      add(4, 0, 'crate_sucuk');
+      add(5, 0, 'crate_tomato');
+      add(0, 2, 'crate_lettuce');
+    } else if (menuTheme === 'corba') {
+      add(1, 0, 'crate_tomato');
+      add(2, 0, 'crate_cheese');
+      add(3, 0, 'crate_bun');
+      add(4, 0, 'pot_rack');
+      add(5, 0, 'counter');
+    } else if (menuTheme === 'sandvic') {
+      add(1, 0, 'crate_bun');
+      add(2, 0, 'crate_cheese');
+      add(3, 0, 'crate_lettuce');
+      add(4, 0, 'crate_tomato');
+      add(5, 0, 'crate_sucuk');
+    } else if (menuTheme === 'mixed') {
+      add(1, 0, 'crate_bun');
+      add(2, 0, 'crate_patty');
+      add(3, 0, 'crate_lettuce');
+      add(4, 0, 'crate_tomato');
+      add(5, 0, 'crate_cheese');
+      add(0, 2, 'crate_dough');
+      add(0, 3, 'crate_sauce');
+      add(0, 4, 'crate_sucuk');
+    } else {
+      add(1, 0, 'crate_bun');
+      add(2, 0, 'crate_patty');
+      add(3, 0, 'crate_lettuce');
+      add(4, 0, 'crate_tomato');
+      add(5, 0, 'crate_cheese');
+    }
     add(6, 0, 'chop');
     add(7, 0, 'stove');
     add(8, 0, 'counter');
@@ -793,8 +1180,15 @@
     crate_lettuce: 'raw_lettuce',
     crate_tomato: 'raw_tomato',
     crate_cheese: 'raw_cheese',
+    crate_dough: 'raw_dough',
+    crate_sauce: 'sauce',
+    crate_sucuk: 'raw_sucuk',
   };
   function makePlate(ingredients = [], dirty = false) { return { kind: 'plate', ingredients: [...ingredients], dirty }; }
+  function makePot(water = false, hasTomato = false, cooked = false, burnt = false) {
+    return { kind: 'pot', water, hasTomato, cooked, burnt };
+  }
+  function makeMop() { return { kind: 'mop' }; }
   function makeFood(name) { return { kind: 'food', name }; }
   function foodLabel(name) {
     return ({
@@ -802,6 +1196,10 @@
       raw_lettuce: 'Marul', chopped_lettuce: 'D. Marul',
       raw_tomato: 'Domates', chopped_tomato: 'D. Domates',
       raw_cheese: 'Peynir', chopped_cheese: 'D. Peynir',
+      raw_dough: 'Hamur', baked_dough: 'Pişmiş Hamur', burnt_dough: 'Yanık Hamur!',
+      sauce: 'Sos',
+      raw_sucuk: 'Sucuk', chopped_sucuk: 'D. Sucuk',
+      hot_soup: 'Sıcak Çorba', burnt_soup: 'Taşmış Çorba!',
     })[name] || name;
   }
   function matchRecipe(plate, recipe) {
@@ -817,7 +1215,7 @@
   }
   function canAddToPlate(plate, foodName) {
     if (!plate || plate.kind !== 'plate' || plate.dirty) return false;
-    if (!['bun', 'cooked_patty', 'chopped_lettuce', 'chopped_tomato', 'chopped_cheese'].includes(foodName)) return false;
+    if (!['bun', 'cooked_patty', 'chopped_lettuce', 'chopped_tomato', 'chopped_cheese', 'baked_dough', 'sauce', 'chopped_sucuk', 'hot_soup'].includes(foodName)) return false;
     return !plate.ingredients.includes(foodName);
   }
 
@@ -828,12 +1226,19 @@
   let lives = 3, timeLeft = 95, spawnTimer = 2.0;
   let stations = createLobbyStations();
   let players = [], customers = [], particles = [], floatingTexts = [];
-  let mods = { knife: 0, stove: 0, sink: 0, shoes: 0, tea: 0, tray: 0, pan: 0 };
+  let mods = { knife: 0, stove: 0, sink: 0, shoes: 0, fastMessy: 0, mopPro: 0, tea: 0, tray: 0, pan: 0 };
+  let maxPlates = 8;
+  let platesStock = 8;
+  let messes = [];
+  let pendingEquipment = [];
   let dayUpgrades = [];
+  let dayEquipmentOffers = [];
+  let messStepTimer = 0;
   let arrangeMode = false;
   let pickedStation = null;
   let hoverTile = null;
   let clickTarget = null;
+  let remoteCursors = new Map();
   let touchEnabled = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || window.innerWidth < 900;
 
   const keys = {};
@@ -848,10 +1253,11 @@
       players.push({
         idx: i, x: spawns[i][0], y: spawns[i][1],
         vx: 0, vy: 0, dirX: 0, dirY: -1,
-        holding: null, dashTimer: 0, dashCd: 0, stepPhase: 0,
+        holding: null, carryingStation: null, dashTimer: 0, dashCd: 0, stepPhase: 0,
       });
     }
     clickTarget = null;
+    unstuckAllEntities(false);
   }
 
   function enterLobby() {
@@ -860,6 +1266,8 @@
     updateArrangeUI();
     customers = []; particles = []; floatingTexts = [];
     stations = createLobbyStations();
+    const themeRecs = activeThemeRecipes();
+    if (!themeRecs.some(r => r.id === selectedPracticeRecipeId)) selectedPracticeRecipeId = themeRecs[0].id;
     resetPlayers(true);
     hideAllOverlays();
     updateHUD();
@@ -868,10 +1276,56 @@
     showToast('Lobiye hoş geldin! Solda kıyafet, üstte tarif deneme, sağda başlat kapısı var.');
   }
 
-  function startNewRun() {
-    day = 1; coins = 0; totalServed = 0; lives = 3;
-    mods = { knife: 0, stove: 0, sink: 0, shoes: 0, tea: 0, tray: 0, pan: 0 };
+  function startNewRun(ignoreSave = false) {
+    const saves = loadAllSaves();
+    const sv = !ignoreSave ? saves[activeSaveSlot] : null;
+    if (sv) {
+      day = sv.day || 1;
+      coins = sv.coins || 0;
+      lives = sv.lives || 3;
+      totalServed = sv.totalServed || 0;
+      menuTheme = sv.menuTheme || menuTheme;
+      maxDays = sv.maxDays || maxDays;
+      maxPlates = sv.maxPlates || 8;
+      pendingEquipment = Array.isArray(sv.pendingEquipment) ? [...sv.pendingEquipment] : [];
+      syncThemeButtons();
+      syncMaxDaysButtons();
+      mods = { knife: 0, stove: 0, sink: 0, shoes: 0, fastMessy: 0, mopPro: 0, tea: 0, tray: 0, pan: 0, ...(sv.mods || {}) };
+      masteredRecipes = new Set(sv.masteredRecipes || []);
+      showToast(`Kayıt ${activeSaveSlot + 1} yüklendi (Gün ${day})!`);
+      startDay(day);
+      return;
+    }
+    day = 1; coins = 0; totalServed = 0; lives = 3; maxPlates = 8; pendingEquipment = [];
+    mods = { knife: 0, stove: 0, sink: 0, shoes: 0, fastMessy: 0, mopPro: 0, tea: 0, tray: 0, pan: 0 };
     startDay(1);
+  }
+
+  function captureDaySnapshot() {
+    dayStartSnapshot = {
+      day, coins, lives, totalServed,
+      mods: { ...mods },
+      menuTheme,
+      layout: stations.map(s => ({ col: s.col, row: s.row, type: s.type, tableId: s.tableId })),
+    };
+  }
+
+  function restartCurrentDay() {
+    if (netActive && !netIsHost && netWS && netWS.readyState === WebSocket.OPEN) {
+      netWS.send(JSON.stringify({ type: 'action', action: { type: 'restart_day' } }));
+      hideAllOverlays();
+      return;
+    }
+    if (dayStartSnapshot) {
+      day = dayStartSnapshot.day;
+      coins = dayStartSnapshot.coins;
+      lives = dayStartSnapshot.lives;
+      totalServed = dayStartSnapshot.totalServed;
+      mods = { ...dayStartSnapshot.mods };
+      menuTheme = dayStartSnapshot.menuTheme;
+    }
+    enterPrepDay(day);
+    showToast(`Gün ${day} yeniden başlatıldı!`);
   }
 
   function enterPrepDay(d) {
@@ -879,9 +1333,40 @@
     const cfg = getDayConfig(day, playerCount);
     timeLeft = cfg.duration;
     dayServed = 0; dayEarned = 0; daySpawned = 0;
+    platesStock = maxPlates;
+    messes = [];
     customers = []; particles = []; floatingTexts = [];
-    stations = loadRestaurantStations();
+    stations = (day === 1) ? defaultRestaurantStations(menuTheme, 1) : loadRestaurantStations(menuTheme);
+    if (menuTheme === 'corba' || menuTheme === 'mixed') {
+      if (!stations.some(s => s.type === 'pot_rack')) {
+        const spot = findNearestFreeTile(7, 0);
+        stations.push(makeStation(spot.col, spot.row, 'pot_rack'));
+      }
+      // pot_rack provides unlimited clean pots so the stove stays free for cooking!
+    }
+    // Filter out any crates that do NOT belong to the selected theme / current day (keep kitchen clean!)
+    const needed = getRequiredCratesForDay(day, menuTheme);
+    stations = stations.filter(s => !s.type.startsWith('crate_') || needed.includes(s.type));
+    // Any newly unlocked crate not yet in the kitchen arrives as an UNPLACED floor delivery box!
+    const newlyAdded = [];
+    for (const cr of needed) {
+      if (!stations.some(s => s.type === cr)) {
+        const spot = findNearestFreeTile(6, 5);
+        stations.push(makeStation(spot.col, spot.row, cr, { unplaced: true }));
+        newlyAdded.push(cr);
+      }
+    }
+    while (pendingEquipment.length > 0) {
+      const eqType = pendingEquipment.shift();
+      const spot = findNearestFreeTile(5, 5);
+      const extra = eqType === 'table'
+        ? { tableId: Date.now() + Math.random(), unplaced: true }
+        : { unplaced: true };
+      stations.push(makeStation(spot.col, spot.row, eqType, extra));
+      newlyAdded.push(eqType);
+    }
     resetPlayers(false);
+    captureDaySnapshot();
     state = 'prep';
     arrangeMode = true;
     pickedStation = null;
@@ -890,13 +1375,22 @@
     updateArrangeUI();
     updateHUD();
     renderRecipeBar();
-    showToast(`Gün ${day} Hazırlık: Masaları düzenle, hazır olunca ENTER'a bas!`);
+    if (newlyAdded.length > 0) {
+      showToast(`Gün ${day}/${maxDays}: ${newlyAdded.length} yeni malzeme kutusu yere bırakıldı! Alıp istediğin yere yerleştir.`);
+    } else {
+      showToast(`Gün ${day}/${maxDays} Hazırlık: Eşyaları sırtlayıp taşı, hazır olunca ENTER'a bas!`);
+    }
   }
 
   function beginDayService() {
     if (state !== 'prep') return;
+    for (const p of players) {
+      if (p.carryingStation) dropCarriedStation(p, Math.floor(p.x + p.dirX), Math.floor(p.y + p.dirY), true);
+    }
+    for (const s of stations) { if (s.unplaced) s.unplaced = false; }
     saveRestaurantLayout();
     arrangeMode = false; pickedStation = null;
+    unstuckAllEntities(false);
     updateArrangeUI();
     const cfg = getDayConfig(day, playerCount);
     spawnTimer = 1.6;
@@ -984,25 +1478,44 @@
     if (s.type === 'start_door') return 'Başlat!';
     if (s.type === 'test_table') return h && h.kind === 'plate' ? 'Test Et' : 'Deneme Masası';
     if (s.type === 'trash') return h ? 'At / Temizle' : 'Çöp';
-    if (s.type === 'plates') return !h ? 'Tabak Al' : (h.kind === 'plate' && !h.dirty && h.ingredients.length === 0 ? 'Geri Bırak' : 'Tabağa Al');
+    if (s.type === 'plates') {
+      if (!h) return platesStock > 0 ? `Tabak Al (${platesStock})` : 'Tabak Bitti!';
+      if (h.kind === 'plate' && !h.dirty && h.ingredients.length === 0) return 'Geri Bırak';
+      return platesStock > 0 ? 'Tabağa Al' : 'Tabak Bitti!';
+    }
+    if (s.type === 'pot_rack') {
+      if (h && h.kind === 'pot') return 'Tencere Bırak';
+      if (!h) return 'Tencere Al';
+      return 'Tencere Rafı';
+    }
+    if (s.type === 'mop_stand') {
+      if (h && h.kind === 'mop') return 'Vileda Bırak';
+      if (!h) return 'Vileda Al';
+      return 'Vileda';
+    }
     if (s.type.startsWith('crate_')) {
       const raw = CRATE_TO_RAW[s.type];
       if (h && h.kind === 'food' && h.name === raw) return 'Geri Bırak';
-      const m = { crate_bun: 'Ekmek', crate_patty: 'Köfte', crate_lettuce: 'Marul', crate_tomato: 'Domates', crate_cheese: 'Peynir' };
-      return m[s.type] + ' Al';
+      const m = { crate_bun: 'Ekmek', crate_patty: 'Köfte', crate_lettuce: 'Marul', crate_tomato: 'Domates', crate_cheese: 'Peynir', crate_dough: 'Hamur', crate_sauce: 'Sos', crate_sucuk: 'Sucuk' };
+      return (m[s.type] || 'Malzeme') + ' Al';
     }
     if (s.type === 'chop') {
-      if (h && !s.item && ['raw_lettuce', 'raw_tomato', 'raw_cheese'].includes(h.name)) return 'Doğramaya Koy';
+      if (h && !s.item && ['raw_lettuce', 'raw_tomato', 'raw_cheese', 'raw_sucuk'].includes(h.name)) return 'Doğramaya Koy';
       if (!h && s.item && s.item.name.startsWith('raw_')) return 'Doğra';
       if (!h && s.item) return 'Al';
       return 'Kesme Tahtası';
     }
     if (s.type === 'stove') {
-      if (h && h.name === 'raw_patty' && !s.item) return 'Pişir';
-      if (s.item && (!h || h.kind === 'plate')) return s.item.name === 'cooked_patty' ? 'Pişmiş Al!' : 'Al';
-      return 'Ocak';
+      if (h && h.kind === 'pot' && !s.item) return h.water && h.hasTomato ? 'Çorba Pişir!' : 'Tencere Koy';
+      if (h && h.kind === 'pot' && s.item && s.item.kind === 'pot') return 'Değiştir';
+      if (h && h.kind === 'food' && h.name === 'chopped_tomato' && s.item && s.item.kind === 'pot' && s.item.water && !s.item.hasTomato) return 'Domates At';
+      if (h && h.kind === 'plate' && s.item && s.item.kind === 'pot' && s.item.cooked && !s.item.burnt) return 'Çorba Al!';
+      if (h && ['raw_patty', 'raw_dough', 'chopped_tomato'].includes(h.name) && !s.item) return 'Pişir';
+      if (s.item && (!h || h.kind === 'plate')) return (['cooked_patty', 'baked_dough', 'hot_soup'].includes(s.item.name) || (s.item.kind === 'pot' && s.item.cooked)) ? 'Pişmiş Al!' : 'Al';
+      return 'Ocak / Fırın';
     }
     if (s.type === 'sink') {
+      if (h && h.kind === 'pot' && !h.water) return 'Su Doldur';
       if (h && h.kind === 'plate' && h.dirty && !s.item) return 'Yıka';
       if (!h && s.item && s.item.dirty) return 'Hızlı Yıka';
       if (!h && s.item) return 'Temiz Al';
@@ -1023,9 +1536,100 @@
   }
 
   // --- Interaction ---
+  function findNearestFreeTile(startCol, startRow) {
+    const sc = Math.max(0, Math.min(COLS - 1, Math.floor(startCol)));
+    const sr = Math.max(0, Math.min(ROWS - 1, Math.floor(startRow)));
+    const occ = new Set(stations.map(s => `${s.col},${s.row}`));
+    const visited = new Set([`${sc},${sr}`]);
+    const q = [[sc, sr]];
+    const dirs = [[0,1],[0,-1],[1,0],[-1,0],[1,1],[-1,1],[1,-1],[-1,-1]];
+    while (q.length > 0) {
+      const [c, r] = q.shift();
+      if (!occ.has(`${c},${r}`) && !(c === COLS - 1 && r === ROWS - 1 && state !== 'lobby')) {
+        return { x: c + 0.5, y: r + 0.5, col: c, row: r };
+      }
+      for (const [dc, dr] of dirs) {
+        const nc = c + dc, nr = r + dr;
+        const key = `${nc},${nr}`;
+        if (nc >= 0 && nr >= 0 && nc < COLS && nr < ROWS && !visited.has(key)) {
+          visited.add(key);
+          q.push([nc, nr]);
+        }
+      }
+    }
+    return { x: 4.5, y: 4.5, col: 4, row: 4 };
+  }
+
+  function unstuckAllEntities(notify = true) {
+    let pushed = 0;
+    for (const p of players) {
+      if (isBlocked(p.x, p.y, 0.25)) {
+        const spot = findNearestFreeTile(p.x, p.y);
+        p.x = spot.x; p.y = spot.y; p.vx = 0; p.vy = 0;
+        addParticles(p.x, p.y, '#9beeff', 8, 1.4);
+        pushed++;
+      }
+    }
+    for (const c of customers) {
+      if (isBlocked(c.x, c.y, 0.22)) {
+        const spot = findNearestFreeTile(c.x, c.y);
+        c.x = spot.x; c.y = spot.y;
+      }
+    }
+    if (pushed > 0 && notify) showToast('Sıkışan şef en yakın boş alana çıkarıldı!');
+  }
+
+  function pickupStationForCarry(p, target) {
+    if (!target || p.carryingStation) return false;
+    if (['wardrobe', 'recipe_book', 'start_door'].includes(target.type)) return false;
+    const idx = stations.indexOf(target);
+    if (idx === -1) return false;
+    stations.splice(idx, 1);
+    p.carryingStation = { ...target };
+    pickedStation = null;
+    sfx.pickup();
+    addParticles(target.col + 0.5, target.row + 0.5, '#ffe5a3', 5, 0.8);
+    return true;
+  }
+
+  function dropCarriedStation(p, col, row, forceNearest = false) {
+    if (!p.carryingStation) return false;
+    let c = Math.max(0, Math.min(COLS - 1, Math.floor(col)));
+    let r = Math.max(0, Math.min(ROWS - 1, Math.floor(row)));
+    const occupied = stations.some(s => s.col === c && s.row === r);
+    const blocksDoor = (state === 'playing' || state === 'prep') && c === COLS - 1 && r === ROWS - 1;
+    if (occupied || blocksDoor) {
+      if (!forceNearest) {
+        sfx.error();
+        showToast(blocksDoor ? 'Giriş kapısı kapatılamaz!' : 'Bu kare dolu!');
+        return false;
+      }
+      const spot = findNearestFreeTile(c, r);
+      c = spot.col; r = spot.row;
+    }
+    const st = { ...p.carryingStation, col: c, row: r, unplaced: false };
+    stations.push(st);
+    p.carryingStation = null;
+    pickedStation = null;
+    sfx.drop();
+    unstuckAllEntities(true);
+    if (state === 'playing' || state === 'prep') saveRestaurantLayout();
+    return true;
+  }
+
   function interact(p) {
     if (state !== 'playing' && state !== 'lobby' && state !== 'prep') return;
-    if (arrangeMode) return;
+    if (arrangeMode) {
+      if (p.carryingStation) {
+        const tc = Math.floor(p.x + p.dirX * 0.95);
+        const tr = Math.floor(p.y + p.dirY * 0.95);
+        dropCarriedStation(p, tc, tr, false);
+      } else {
+        const st = getTargetStation(p);
+        if (st) pickupStationForCarry(p, st);
+      }
+      return;
+    }
     const st = getTargetStation(p);
     if (!st) return;
     const hand = p.holding;
@@ -1057,6 +1661,8 @@
     if (st.type === 'trash') {
       if (hand) {
         if (hand.kind === 'plate') { hand.ingredients = []; hand.dirty = false; addFloatingText(st.col + 0.5, st.row + 0.2, 'Tabak temizlendi', '#ffe5d0'); }
+        else if (hand.kind === 'pot') { hand.water = false; hand.hasTomato = false; hand.cooked = false; hand.burnt = false; addFloatingText(st.col + 0.5, st.row + 0.2, 'Tencere boşaltıldı', '#ffe5d0'); }
+        else if (hand.kind === 'mop') { return; }
         else { p.holding = null; addFloatingText(st.col + 0.5, st.row + 0.2, 'Çöpe atıldı', '#ffbeb0'); }
         addParticles(st.col + 0.5, st.row + 0.4, '#8c8077', 5);
         sfx.drop();
@@ -1074,8 +1680,8 @@
         p.holding = null;
         sfx.drop();
         addFloatingText(st.col + 0.5, st.row + 0.15, 'Geri bırakıldı', '#fff0cf');
-      } else if (hand.kind === 'plate' && foodName === 'bun' && canAddToPlate(hand, 'bun')) {
-        hand.ingredients.push('bun');
+      } else if (hand.kind === 'plate' && (foodName === 'bun' || foodName === 'sauce') && canAddToPlate(hand, foodName)) {
+        hand.ingredients.push(foodName);
         sfx.pickup();
       } else {
         sfx.error();
@@ -1084,10 +1690,46 @@
       return;
     }
 
+    const nearMessIdx = messes.findIndex(m => Math.hypot(m.x - p.x, m.y - p.y) < 0.85);
+    if (nearMessIdx !== -1 && ((hand && hand.kind === 'mop') || (!hand && !st))) {
+      messes.splice(nearMessIdx, 1);
+      addParticles(p.x, p.y, '#9beeff', 8, 1.3);
+      sfx.wash();
+      addFloatingText(p.x, p.y - 0.3, 'Temizlendi! ✨', '#9beeff');
+      return;
+    }
+
+    if (st.type === 'pot_rack') {
+      if (!hand) { p.holding = makePot(); sfx.pickup(); addFloatingText(st.col + 0.5, st.row + 0.15, 'Tencere Alındı', '#dfe6ed'); }
+      else if (hand.kind === 'pot') { p.holding = null; sfx.drop(); }
+      return;
+    }
+    if (st.type === 'mop_stand') {
+      if (!hand) { p.holding = makeMop(); sfx.pickup(); }
+      else if (hand.kind === 'mop') { p.holding = null; sfx.drop(); }
+      return;
+    }
+
     if (st.type === 'plates') {
-      if (!hand) { p.holding = makePlate([], false); sfx.pickup(); }
-      else if (hand.kind === 'plate' && !hand.dirty && hand.ingredients.length === 0) { p.holding = null; sfx.drop(); }
-      else if (hand.kind === 'food' && canAddToPlate(makePlate(), hand.name)) { p.holding = makePlate([hand.name], false); sfx.pickup(); }
+      if (!hand) {
+        if (state !== 'lobby' && platesStock <= 0) {
+          sfx.error();
+          addFloatingText(st.col + 0.5, st.row + 0.15, 'Tabak bitti! Yıka!', '#ff9180');
+          return;
+        }
+        p.holding = makePlate([], false);
+        if (state !== 'lobby') platesStock = Math.max(0, platesStock - 1);
+        sfx.pickup();
+      } else if (hand.kind === 'plate' && !hand.dirty && hand.ingredients.length === 0) {
+        p.holding = null;
+        if (state !== 'lobby') platesStock++;
+        sfx.drop();
+      } else if (hand.kind === 'food' && canAddToPlate(makePlate(), hand.name)) {
+        if (state !== 'lobby' && platesStock <= 0) { sfx.error(); showToast('Tabak kalmadı! Kirli tabakları yıka.'); return; }
+        p.holding = makePlate([hand.name], false);
+        if (state !== 'lobby') platesStock = Math.max(0, platesStock - 1);
+        sfx.pickup();
+      }
       return;
     }
 
@@ -1119,6 +1761,12 @@
     }
 
     if (st.type === 'sink') {
+      if (hand && hand.kind === 'pot' && !hand.water) {
+        hand.water = true; sfx.wash();
+        addParticles(st.col + 0.5, st.row + 0.4, '#9be4ff', 8, 1.1);
+        addFloatingText(st.col + 0.5, st.row + 0.1, 'Su Doldu! 💧', '#9beeff');
+        return;
+      }
       if (hand && hand.kind === 'plate' && hand.dirty && !st.item) {
         st.item = hand; st.progress = 0; p.holding = null; sfx.drop();
       } else if (!hand && st.item && st.item.kind === 'plate' && !st.item.dirty) {
@@ -1130,7 +1778,7 @@
     }
 
     if (st.type === 'chop') {
-      const choppable = ['raw_lettuce', 'raw_tomato', 'raw_cheese'];
+      const choppable = ['raw_lettuce', 'raw_tomato', 'raw_cheese', 'raw_sucuk'];
       if (hand && hand.kind === 'food' && choppable.includes(hand.name) && !st.item) {
         st.item = hand; st.progress = 0; p.holding = null; sfx.drop();
       } else if (!hand && st.item) {
@@ -1146,7 +1794,26 @@
     }
 
     if (st.type === 'stove') {
-      if (hand && hand.kind === 'food' && hand.name === 'raw_patty' && !st.item) {
+      if (hand && hand.kind === 'pot' && !st.item) {
+        st.item = hand; st.progress = 0; st.burnProgress = 0; p.holding = null; sfx.drop();
+        if (st.item.water && st.item.hasTomato && !st.item.cooked && !st.item.burnt) {
+          addFloatingText(st.col + 0.5, st.row + 0.1, 'Pişiyor! 🍲', '#ffd766');
+        }
+      } else if (hand && hand.kind === 'pot' && st.item && st.item.kind === 'pot') {
+        const tmp = st.item; st.item = hand; p.holding = tmp;
+        st.progress = 0; st.burnProgress = 0; sfx.drop();
+        if (st.item.water && st.item.hasTomato && !st.item.cooked && !st.item.burnt) {
+          addFloatingText(st.col + 0.5, st.row + 0.1, 'Pişiyor! 🍲', '#ffd766');
+        }
+      } else if (hand && hand.kind === 'food' && hand.name === 'chopped_tomato' && st.item && st.item.kind === 'pot' && st.item.water && !st.item.hasTomato) {
+        st.item.hasTomato = true; st.progress = 0; st.burnProgress = 0; p.holding = null; sfx.drop();
+        addFloatingText(st.col + 0.5, st.row + 0.1, 'Pişiyor! 🍲', '#ffd766');
+      } else if (hand && hand.kind === 'plate' && st.item && st.item.kind === 'pot' && st.item.cooked && !st.item.burnt && canAddToPlate(hand, 'hot_soup')) {
+        hand.ingredients.push('hot_soup');
+        st.item.water = false; st.item.hasTomato = false; st.item.cooked = false; st.item.burnt = false;
+        st.progress = 0; st.burnProgress = 0; sfx.pickup();
+        addFloatingText(st.col + 0.5, st.row + 0.1, 'Çorba Dolduruldu!', '#ffd766');
+      } else if (hand && hand.kind === 'food' && ['raw_patty', 'raw_dough', 'chopped_tomato'].includes(hand.name) && !st.item) {
         st.item = hand; st.progress = 0; st.burnProgress = 0; p.holding = null; sfx.drop();
       } else if (!hand && st.item) {
         p.holding = st.item; st.item = null; st.progress = 0; st.burnProgress = 0; sfx.pickup();
@@ -1164,6 +1831,12 @@
           st.item.ingredients.push(hand.name); p.holding = null; sfx.pickup();
         } else if (hand.kind === 'plate' && st.item.kind === 'food' && canAddToPlate(hand, st.item.name)) {
           hand.ingredients.push(st.item.name); st.item = null; sfx.pickup();
+        } else if (st.item.kind === 'pot' && hand.kind === 'food' && hand.name === 'chopped_tomato' && st.item.water && !st.item.hasTomato) {
+          st.item.hasTomato = true; p.holding = null; sfx.drop();
+        } else if (hand.kind === 'pot' && st.item.kind === 'food' && st.item.name === 'chopped_tomato' && hand.water && !hand.hasTomato) {
+          hand.hasTomato = true; st.item = null; sfx.drop();
+        } else if (hand.kind === 'plate' && st.item.kind === 'pot' && st.item.cooked && !st.item.burnt && canAddToPlate(hand, 'hot_soup')) {
+          hand.ingredients.push('hot_soup'); st.item.water = false; st.item.hasTomato = false; st.item.cooked = false; sfx.pickup();
         } else {
           const tmp = st.item; st.item = hand; p.holding = tmp; sfx.drop();
         }
@@ -1183,6 +1856,7 @@
   function isBlocked(x, y, radius = 0.29) {
     if (x - radius < 0.05 || x + radius > COLS - 0.05 || y - radius < 0.05 || y + radius > ROWS - 0.05) return true;
     for (const s of stations) {
+      if (s.unplaced) continue;
       const cx = Math.max(s.col, Math.min(x, s.col + 1));
       const cy = Math.max(s.row, Math.min(y, s.row + 1));
       if (Math.hypot(x - cx, y - cy) < radius) return true;
@@ -1204,11 +1878,11 @@
   // --- Update Loop ---
   function update(dt) {
     if (state !== 'playing' && state !== 'lobby' && state !== 'prep') return;
-    if (arrangeMode) return;
     const isLobby = (state === 'lobby');
+    const isPrep = (state === 'prep');
     const cfg = getDayConfig(day, playerCount);
 
-    if (!isLobby) {
+    if (!isLobby && !isPrep && !arrangeMode) {
       timeLeft = Math.max(0, timeLeft - dt);
       spawnTimer -= dt;
       if (spawnTimer <= 0) {
@@ -1269,11 +1943,36 @@
 
       p.dashCd = Math.max(0, p.dashCd - dt);
       p.dashTimer = Math.max(0, p.dashTimer - dt);
-      const speed = 3.9 * (1 + mods.shoes * 0.18) * (p.dashTimer > 0 ? 2.2 : 1);
+      const onMess = messes.some(m => Math.hypot(m.x - p.x, m.y - p.y) < m.r + 0.2);
+      const speedBonus = 1 + mods.shoes * 0.18 + (mods.fastMessy ? 0.30 : 0);
+      const messSlow = (onMess && !(p.holding && p.holding.kind === 'mop')) ? 0.62 : 1;
+      const speed = 3.9 * speedBonus * messSlow * (p.dashTimer > 0 ? 2.2 : 1);
       const accel = len > 0 ? 18 : 20;
       p.vx += (ix * speed - p.vx) * Math.min(1, accel * dt);
       p.vy += (iy * speed - p.vy) * Math.min(1, accel * dt);
       moveWithSlide(p, p.vx * dt, p.vy * dt);
+
+      if (p.holding && p.holding.kind === 'mop' && messes.length > 0) {
+        const cleanDist = mods.mopPro ? 0.95 : 0.65;
+        for (let mi = messes.length - 1; mi >= 0; mi--) {
+          if (Math.hypot(messes[mi].x - p.x, messes[mi].y - p.y) < cleanDist) {
+            messes.splice(mi, 1);
+            addParticles(p.x, p.y, '#9beeff', 5, 1.0);
+            sfx.wash();
+          }
+        }
+      }
+      if (!isLobby && !isPrep && mods.fastMessy && len > 0) {
+        messStepTimer -= dt;
+        if (messStepTimer <= 0 && messes.length < 18) {
+          if (onMess || Math.random() < 0.08) {
+            messes.push({ x: p.x + (Math.random() - 0.5) * 0.25, y: p.y + (Math.random() - 0.5) * 0.25, r: onMess ? 0.36 : 0.28 });
+            messStepTimer = onMess ? 1.4 : 4.2;
+          } else {
+            messStepTimer = 1.0;
+          }
+        }
+      }
     }
 
     // Update Stations
@@ -1294,22 +1993,44 @@
           addFloatingText(s.col + 0.5, s.row + 0.1, 'Tertemiz! ✨', '#9beeff');
         }
       }
-      if (s.type === 'stove' && s.item && s.item.kind === 'food') {
-        if (s.item.name === 'raw_patty') {
-          s.progress += dt * (1 / 4.8) * (1 + mods.stove * 0.35);
-          if (Math.random() < dt * 5) addParticles(s.col + 0.5, s.row + 0.32, '#fff5e0', 1, 0.6);
+      if (s.type === 'stove' && s.item && s.item.kind === 'pot' && s.item.water && s.item.hasTomato && !s.item.burnt) {
+        if (!s.item.cooked) {
+          s.progress += dt * (1 / 4.5) * (1 + mods.stove * 0.35);
+          if (Math.random() < dt * 5) addParticles(s.col + 0.5, s.row + 0.32, '#ffd6cc', 1, 0.6);
           if (s.progress >= 1) {
-            s.item.name = 'cooked_patty'; s.progress = 1; s.burnProgress = 0;
+            s.item.cooked = true; s.progress = 1; s.burnProgress = 0;
             sfx.cookDone();
-            addFloatingText(s.col + 0.5, s.row + 0.1, 'Pişti! 🔔', '#ffd766');
+            addFloatingText(s.col + 0.5, s.row + 0.1, 'Çorba Hazır! 🍲', '#ffd766');
           }
-        } else if (s.item.name === 'cooked_patty' && !isLobby) {
+        } else if (!isLobby && !isPrep) {
+          s.burnProgress += dt / (cfg.burnTime * (1 + mods.pan * 0.55));
+          if (Math.random() < dt * 3) addParticles(s.col + 0.5, s.row + 0.3, '#5e524c', 1, 0.7);
+          if (s.burnProgress >= 1) {
+            s.item.burnt = true; sfx.burn();
+            addFloatingText(s.col + 0.5, s.row + 0.1, 'TAŞTI! 🔥', '#ff7a66');
+          }
+        }
+      }
+      if (s.type === 'stove' && s.item && s.item.kind === 'food') {
+        if (['raw_patty', 'raw_dough', 'chopped_tomato'].includes(s.item.name)) {
+          const isDough = s.item.name === 'raw_dough';
+          const isSoup = s.item.name === 'chopped_tomato';
+          s.progress += dt * (1 / (isSoup ? 4.2 : (isDough ? 4.4 : 4.8))) * (1 + mods.stove * 0.35);
+          if (Math.random() < dt * 5) addParticles(s.col + 0.5, s.row + 0.32, isSoup ? '#ffbfb3' : '#fff5e0', 1, 0.6);
+          if (s.progress >= 1) {
+            s.item.name = isSoup ? 'hot_soup' : (isDough ? 'baked_dough' : 'cooked_patty');
+            s.progress = 1; s.burnProgress = 0;
+            sfx.cookDone();
+            addFloatingText(s.col + 0.5, s.row + 0.1, isSoup ? 'Çorba Hazır! 🍲' : (isDough ? 'Hamur Pişti! 🍕' : 'Pişti! 🔔'), '#ffd766');
+          }
+        } else if (['cooked_patty', 'baked_dough', 'hot_soup'].includes(s.item.name) && !isLobby && !isPrep) {
           s.burnProgress += dt / (cfg.burnTime * (1 + mods.pan * 0.55));
           if (Math.random() < dt * (2 + s.burnProgress * 6)) {
             addParticles(s.col + 0.5, s.row + 0.3, s.burnProgress > 0.6 ? '#5e524c' : '#fff5e0', 1, 0.8);
           }
           if (s.burnProgress >= 1) {
-            s.item.name = 'burnt_patty'; sfx.burn();
+            s.item.name = s.item.name === 'hot_soup' ? 'burnt_soup' : (s.item.name === 'baked_dough' ? 'burnt_dough' : 'burnt_patty');
+            sfx.burn();
             addFloatingText(s.col + 0.5, s.row + 0.1, 'YANDI! 🔥', '#ff7a66');
           }
         }
@@ -1317,7 +2038,7 @@
     }
 
     // Customers walking in & out through the entrance door
-    if (!isLobby) {
+    if (!isLobby && !isPrep && !arrangeMode) {
       for (let i = customers.length - 1; i >= 0; i--) {
         const c = customers[i];
         c.bounce += dt * 4.5;
@@ -1346,6 +2067,9 @@
           if (c.eatTimer <= 0) {
             // Always leave a dirty plate on the table!
             c.table.item = makePlate([], true);
+            if (Math.random() < 0.42 && messes.length < 18) {
+              messes.push({ x: c.x + (Math.random() - 0.5) * 0.3, y: c.y + 0.1, r: 0.32 });
+            }
             c.status = 'leaving';
           }
         } else if (c.status === 'leaving') {
@@ -1382,32 +2106,74 @@
 
   function triggerDayEnd() {
     state = 'dayend'; sfx.dayWin();
+    const isFinalDay = day >= maxDays;
+    if (isFinalDay) {
+      autoSaveGame(maxDays);
+      document.getElementById('dayEndBadge').textContent = `🏆 ZAFER! (${maxDays}/${maxDays} Gün)`;
+      document.getElementById('statServed').textContent = totalServed;
+      document.getElementById('statEarned').textContent = `+${dayEarned}`;
+      document.getElementById('statTotalCoins').textContent = coins;
+      document.getElementById('statNextDiff').textContent = 'Tamamlandı!';
+      document.getElementById('dayEndSub').textContent = `Tebrikler! ${maxDays} günlük restoran maratonunu başarıyla bitirdin.`;
+      document.getElementById('upgradeGrid').innerHTML = '';
+      if (document.getElementById('equipGrid')) document.getElementById('equipGrid').innerHTML = '';
+      document.getElementById('btnNextDay').textContent = '🔄 Yeni Oyun Başlat';
+      document.getElementById('dayEndOverlay').classList.remove('hidden');
+      showToast('Tebrikler! Restoran şampiyonu oldun! 🏆');
+      return;
+    }
+    autoSaveGame(day + 1);
+    showToast(`Kayıt ${activeSaveSlot + 1} otomatik kaydedildi! 💾`);
     const nextCfg = getDayConfig(day + 1, playerCount);
-    document.getElementById('dayEndBadge').textContent = `Gün ${day} Tamamlandı!`;
+    document.getElementById('dayEndBadge').textContent = `Gün ${day}/${maxDays} Tamamlandı!`;
     document.getElementById('statServed').textContent = dayServed;
     document.getElementById('statEarned').textContent = `+${dayEarned}`;
     document.getElementById('statTotalCoins').textContent = coins;
     document.getElementById('statNextDiff').textContent = `${nextCfg.label} (${nextCfg.target} kişi)`;
-    const unlocked = RECIPES.find(r => r.minDay === day + 1);
+    const unlocked = activeThemeRecipes().find(r => r.minDay === day + 1);
     document.getElementById('dayEndSub').textContent = unlocked
-      ? `Yeni tarif açıldı: ${unlocked.icon} ${unlocked.name}!`
+      ? `Yeni tarif açıldı: ${unlocked.icon} ${unlocked.name}! (Malzemesi yerde seni bekliyor)`
       : 'Mutfağını güçlendir ve yeni güne geç.';
+    document.getElementById('btnNextDay').textContent = `Gün ${day + 1} ➜`;
+    dayEquipmentOffers = [...SHOP_EQUIPMENT].sort(() => Math.random() - 0.5).slice(0, 3).map(eq => ({ ...eq, bought: false }));
     dayUpgrades = [...UPGRADES].sort(() => Math.random() - 0.5).slice(0, 3).map(u => ({ ...u, bought: false }));
     renderUpgradeCards();
     document.getElementById('dayEndOverlay').classList.remove('hidden');
   }
 
   function renderUpgradeCards() {
+    const eqGrid = document.getElementById('equipGrid');
+    if (eqGrid) {
+      eqGrid.innerHTML = '';
+      for (const eq of dayEquipmentOffers) {
+        const canBuy = !eq.bought && coins >= eq.cost;
+        const card = document.createElement('button');
+        card.className = 'upgrade-card' + (!canBuy ? ' disabled' : '');
+        card.innerHTML = `<div class="u-icon">${eq.icon}</div><div class="u-body"><h3>${eq.name}</h3><p>${eq.desc}</p></div><span class="u-price">${eq.bought ? '✅ Alındı' : `🪙 ${eq.cost}`}</span>`;
+        card.addEventListener('click', () => {
+          if (eq.bought || coins < eq.cost) return;
+          coins -= eq.cost; eq.bought = true;
+          if (eq.type === 'extra_plates') maxPlates += 2;
+          else pendingEquipment.push(eq.type);
+          sfx.serve(); autoSaveGame(day + 1);
+          document.getElementById('statTotalCoins').textContent = coins;
+          renderUpgradeCards(); updateHUD();
+          showToast(`${eq.name} alındı! Sonraki gün yerde kutu olarak gelecek.`);
+        });
+        eqGrid.appendChild(card);
+      }
+    }
     const grid = document.getElementById('upgradeGrid'); grid.innerHTML = '';
     for (const u of dayUpgrades) {
       const canBuy = !u.bought && coins >= u.cost;
       const card = document.createElement('button');
-      card.className = 'upgrade-card' + (!canBuy ? ' disabled' : '');
-      card.innerHTML = `<div class="u-icon">${u.icon}</div><h3>${u.name}</h3><p>${u.desc}</p><div class="u-price">${u.bought ? '✅ Alındı' : `🪙 ${u.cost}`}</div>`;
+      card.className = 'upgrade-card' + (u.risky ? ' risky' : '') + (!canBuy ? ' disabled' : '');
+      card.innerHTML = `<div class="u-icon">${u.icon}</div><div class="u-body"><h3>${u.name}</h3><p>${u.desc}</p></div><span class="u-price">${u.bought ? '✅ Alındı' : `🪙 ${u.cost}`}</span>`;
       card.addEventListener('click', () => {
         if (u.bought || coins < u.cost) return;
         coins -= u.cost; u.bought = true; mods[u.id] = (mods[u.id] || 0) + 1;
-        sfx.serve(); document.getElementById('statTotalCoins').textContent = coins;
+        sfx.serve(); autoSaveGame(day + 1);
+        document.getElementById('statTotalCoins').textContent = coins;
         renderUpgradeCards(); updateHUD();
       });
       grid.appendChild(card);
@@ -1563,10 +2329,28 @@
       ctx.fillStyle = '#d9a41a';
       ctx.beginPath(); ctx.arc(cx - tile*0.08, cy - tile*0.04, 3, 0, Math.PI*2); ctx.fill();
       ctx.beginPath(); ctx.arc(cx + tile*0.12, cy - tile*0.08, 2.5, 0, Math.PI*2); ctx.fill();
+    } else if (kind === 'dough') {
+      const g = ctx.createRadialGradient(cx - tile*0.08, cy - tile*0.16, 2, cx, cy - tile*0.08, tile*0.26);
+      g.addColorStop(0, '#fff7e0'); g.addColorStop(1, '#dfc08d');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.ellipse(cx, cy - tile*0.08, tile*0.25, tile*0.19, 0, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = '#c49d64'; ctx.lineWidth = 1.5; ctx.stroke();
+    } else if (kind === 'sauce') {
+      ctx.fillStyle = '#c92e22';
+      roundRect(ctx, cx - tile*0.16, cy - tile*0.22, tile*0.32, tile*0.28, 5); ctx.fill();
+      ctx.fillStyle = '#f25d49'; ctx.beginPath(); ctx.ellipse(cx, cy - tile*0.18, tile*0.14, tile*0.06, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#e6c28b'; roundRect(ctx, cx - tile*0.09, cy - tile*0.28, tile*0.18, tile*0.09, 3); ctx.fill();
+    } else if (kind === 'sucuk') {
+      const sl = (sx, sy) => {
+        ctx.fillStyle = '#8f241d'; ctx.beginPath(); ctx.arc(sx, sy + 2, tile*0.13, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#bf372c'; ctx.beginPath(); ctx.arc(sx, sy, tile*0.13, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#f0b89e'; ctx.fillRect(sx - 3, sy - 2, 2.5, 2.5); ctx.fillRect(sx + 2, sy + 1, 2.5, 2.5);
+      };
+      sl(cx - tile*0.12, cy - tile*0.1); sl(cx + tile*0.12, cy - tile*0.06); sl(cx, cy - tile*0.16);
     }
 
     // Subtle dark nameplate strip with clean crisp label
-    const lblMap = { bun: 'Ekmek', patty: 'Köfte', lettuce: 'Marul', tomato: 'Domates', cheese: 'Peynir' };
+    const lblMap = { bun: 'Ekmek', patty: 'Köfte', lettuce: 'Marul', tomato: 'Domates', cheese: 'Peynir', dough: 'Hamur', sauce: 'Sos', sucuk: 'Sucuk' };
     ctx.fillStyle = '#3d2411';
     roundRect(ctx, x + 5, y + h - Math.max(13, tile*0.22), w - 10, Math.max(11, tile*0.19), 4);
     ctx.fill();
@@ -1622,10 +2406,27 @@
       else if (s.type === 'test_table') {
         ctx.font = `${Math.round(tile*0.36)}px sans-serif`; ctx.fillText('⭐', cx, cy - 2);
         ctx.fillStyle = '#1f5e34'; ctx.font = `800 ${Math.max(8, Math.round(tile*0.14))}px sans-serif`; ctx.fillText('TEST', cx, y + h - 5);
+      } else if (s.type === 'pot_rack') {
+        drawItem(makePot(), cx, cy - 3, tile * 0.52);
+        ctx.fillStyle = '#2d3748';
+        roundRect(ctx, cx - 22, y + h - 15, 44, 13, 4); ctx.fill();
+        ctx.fillStyle = '#f8fafc'; ctx.font = '800 8.5px sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('TENCERE', cx, y + h - 8.5);
+      } else if (s.type === 'mop_stand') {
+        ctx.font = `${Math.round(tile*0.42)}px sans-serif`; ctx.fillText('🧹', cx, cy);
       } else if (s.type === 'plates') {
-        for (let i = 0; i < 3; i++) {
+        const showN = Math.min(3, Math.max(0, state === 'lobby' ? 3 : platesStock));
+        for (let i = 0; i < showN; i++) {
           ctx.fillStyle = '#fff'; ctx.strokeStyle = '#c4bbb0'; ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.arc(cx, cy + 4 - i*4, tile*0.25, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+        }
+        if (state !== 'lobby') {
+          ctx.fillStyle = platesStock > 0 ? '#2f5e3e' : '#a82e1d';
+          roundRect(ctx, cx - 14, y + h - 16, 28, 14, 6); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '900 10px sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(String(platesStock), cx, y + h - 9);
         }
       } else if (s.type === 'table') {
         ctx.fillStyle = '#e05336'; ctx.fillRect(cx - tile*0.1, y + pad, tile*0.2, h - tile*0.12);
@@ -1633,7 +2434,19 @@
       }
     }
 
-    if (pickedStation === s) {
+    if (s.unplaced) {
+      ctx.save();
+      ctx.strokeStyle = '#ffdf4d'; ctx.lineWidth = 3;
+      ctx.setLineDash([6, 4]);
+      roundRect(ctx, x + pad - 2, y + pad - 2, w + 4, h + 4, 10); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#e05336';
+      roundRect(ctx, cx - 22, y - 10, 44, 16, 6); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '900 9.5px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('YENİ! E', cx, y - 2);
+      ctx.restore();
+    } else if (pickedStation === s) {
       ctx.strokeStyle = '#ffe066'; ctx.lineWidth = 4;
       roundRect(ctx, x + pad - 2, y + pad - 2, w + 4, h + 4, 10); ctx.stroke();
     } else if (isHighlighted && !arrangeMode) {
@@ -1646,8 +2459,11 @@
     if (s.type === 'chop' && s.item && s.item.name.startsWith('raw_') && s.progress > 0) drawBar(cx, y + 6, tile*0.72, 7, s.progress, '#55c96f');
     if (s.type === 'sink' && s.item && s.item.dirty && s.progress > 0) drawBar(cx, y + 6, tile*0.72, 7, s.progress, '#4fc3f7');
     if (s.type === 'stove' && s.item) {
-      if (s.item.name === 'raw_patty') drawBar(cx, y + 6, tile*0.72, 7, s.progress, '#f2b632');
-      else if (s.item.name === 'cooked_patty' && s.burnProgress > 0.05) drawBar(cx, y + 6, tile*0.72, 7, s.burnProgress, s.burnProgress > 0.65 ? '#ff4433' : '#ff942e');
+      if (s.item.kind === 'pot' && s.item.water && s.item.hasTomato) {
+        if (!s.item.cooked) drawBar(cx, y + 6, tile*0.72, 7, s.progress, '#f2b632');
+        else if (!s.item.burnt && s.burnProgress > 0.05) drawBar(cx, y + 6, tile*0.72, 7, s.burnProgress, s.burnProgress > 0.65 ? '#ff4433' : '#ff942e');
+      } else if (['raw_patty', 'raw_dough', 'chopped_tomato'].includes(s.item.name)) drawBar(cx, y + 6, tile*0.72, 7, s.progress, '#f2b632');
+      else if (['cooked_patty', 'baked_dough', 'hot_soup'].includes(s.item.name) && s.burnProgress > 0.05) drawBar(cx, y + 6, tile*0.72, 7, s.burnProgress, s.burnProgress > 0.65 ? '#ff4433' : '#ff942e');
     }
 
     if (isHighlighted && hintText && !arrangeMode) {
@@ -1670,6 +2486,35 @@
 
   function drawItem(item, x, y, size) {
     if (!item) return;
+    if (item.kind === 'mop') {
+      ctx.font = `${Math.round(size * 0.9)}px sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('🧹', x, y);
+      return;
+    }
+    if (item.kind === 'pot') {
+      // Bright shiny red handles so it pops against dark stove!
+      ctx.fillStyle = '#d94832';
+      roundRect(ctx, x - size*0.66, y - 4, size*0.22, 8, 3); ctx.fill();
+      roundRect(ctx, x + size*0.44, y - 4, size*0.22, 8, 3); ctx.fill();
+      // Shiny metallic silver rim & body
+      const g = ctx.createRadialGradient(x - size*0.15, y - size*0.15, size*0.05, x, y, size*0.52);
+      g.addColorStop(0, '#f8fafc');
+      g.addColorStop(0.7, '#cbd5e1');
+      g.addColorStop(1, '#64748b');
+      ctx.fillStyle = g;
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(x, y, size*0.5, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      // Interior state (empty / water / simmering / cooked / burnt)
+      ctx.fillStyle = item.burnt ? '#2b211c' : (item.cooked ? '#e84f23' : (item.hasTomato ? '#d96b43' : (item.water ? '#38bdf8' : '#334155')));
+      ctx.beginPath(); ctx.arc(x, y, size*0.36, 0, Math.PI*2); ctx.fill();
+      // Highlight shimmer when water or soup is inside
+      if (item.water || item.cooked) {
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.beginPath(); ctx.arc(x - size*0.12, y - size*0.12, size*0.1, 0, Math.PI*2); ctx.fill();
+      }
+      return;
+    }
     if (item.kind === 'plate') {
       ctx.fillStyle = item.dirty ? '#9e8f7c' : '#fff'; ctx.strokeStyle = item.dirty ? '#6b5e4f' : '#c9c2b8'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(x, y, size*0.56, 0, Math.PI*2); ctx.fill(); ctx.stroke();
@@ -1679,7 +2524,51 @@
         ctx.beginPath(); ctx.arc(x + size*0.18, y + size*0.14, size*0.1, 0, Math.PI*2); ctx.fill();
         return;
       }
-      const order = ['bun', 'cooked_patty', 'chopped_cheese', 'chopped_lettuce', 'chopped_tomato'];
+      if (item.ingredients.includes('hot_soup')) {
+        ctx.fillStyle = '#e04f26';
+        ctx.beginPath(); ctx.arc(x, y, size*0.4, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,235,205,0.45)';
+        ctx.beginPath(); ctx.arc(x - size*0.12, y - size*0.12, size*0.12, 0, Math.PI*2); ctx.fill();
+        if (item.ingredients.includes('chopped_cheese')) {
+          ctx.fillStyle = '#ffdf5e'; ctx.fillRect(x - size*0.16, y - 3, size*0.32, 6);
+        }
+        if (item.ingredients.includes('bun')) {
+          ctx.fillStyle = '#e6aa52'; ctx.beginPath(); ctx.ellipse(x + size*0.24, y - size*0.16, size*0.17, size*0.1, -0.3, 0, Math.PI*2); ctx.fill();
+        }
+        return;
+      }
+      if (item.ingredients.includes('baked_dough') || item.ingredients.includes('sauce')) {
+        if (item.ingredients.includes('baked_dough')) {
+          ctx.fillStyle = '#e8b366'; ctx.strokeStyle = '#ba7c2c'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(x, y, size*0.42, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+        }
+        if (item.ingredients.includes('sauce')) {
+          ctx.fillStyle = '#d93829';
+          ctx.beginPath(); ctx.arc(x, y, size*0.33, 0, Math.PI*2); ctx.fill();
+        }
+        if (item.ingredients.includes('chopped_cheese')) {
+          ctx.fillStyle = '#ffdb57';
+          ctx.beginPath(); ctx.arc(x, y, size*0.29, 0, Math.PI*2); ctx.fill();
+        }
+        if (item.ingredients.includes('chopped_sucuk')) {
+          ctx.fillStyle = '#a8291f';
+          for (const [ox, oy] of [[-0.12,-0.09],[0.13,-0.05],[-0.04,0.13],[0.1,0.11]]) {
+            ctx.beginPath(); ctx.arc(x + size*ox, y + size*oy, size*0.075, 0, Math.PI*2); ctx.fill();
+          }
+        }
+        if (item.ingredients.includes('chopped_tomato')) {
+          ctx.fillStyle = '#e84438';
+          ctx.beginPath(); ctx.arc(x - size*0.1, y + size*0.08, size*0.07, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x + size*0.12, y - size*0.08, size*0.07, 0, Math.PI*2); ctx.fill();
+        }
+        if (item.ingredients.includes('chopped_lettuce')) {
+          ctx.fillStyle = '#4cb83d';
+          ctx.beginPath(); ctx.arc(x + size*0.05, y + size*0.14, size*0.065, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x - size*0.12, y - size*0.08, size*0.065, 0, Math.PI*2); ctx.fill();
+        }
+        return;
+      }
+      const order = ['bun', 'cooked_patty', 'chopped_sucuk', 'chopped_cheese', 'chopped_lettuce', 'chopped_tomato'];
       const present = order.filter(k => item.ingredients.includes(k));
       let ly = y + size*0.14;
       for (const k of present) {
@@ -1708,6 +2597,14 @@
     else if (n === 'chopped_tomato') { ctx.fillStyle = '#e84438'; ctx.strokeStyle = '#ffb3ab'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x-4, y+2, size*0.22, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(x+6, y-3, size*0.2, 0, Math.PI*2); ctx.fill(); ctx.stroke(); }
     else if (n === 'raw_cheese') { ctx.fillStyle = '#ffd547'; ctx.strokeStyle = '#c49618'; ctx.lineWidth = 2; roundRect(ctx, x-size*0.32, y-size*0.26, size*0.64, size*0.52, 5); ctx.fill(); ctx.stroke(); }
     else if (n === 'chopped_cheese') { ctx.fillStyle = '#ffd547'; ctx.fillRect(x-size*0.34, y-size*0.14, size*0.68, size*0.28); ctx.strokeStyle = '#c49618'; ctx.strokeRect(x-size*0.34, y-size*0.14, size*0.68, size*0.28); }
+    else if (n === 'raw_dough') dot('#f7e8c6', '#c9a66b', 0.36);
+    else if (n === 'baked_dough') dot('#e8b366', '#b57b2a', 0.38);
+    else if (n === 'burnt_dough') dot('#2e2620', '#0f0d0c', 0.38);
+    else if (n === 'sauce') dot('#d93829', '#8f1f14', 0.3);
+    else if (n === 'raw_sucuk') dot('#a8291f', '#6b1610', 0.32);
+    else if (n === 'chopped_sucuk') { ctx.fillStyle = '#bf372c'; ctx.strokeStyle = '#751c15'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x-4, y+2, size*0.18, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(x+5, y-3, size*0.16, 0, Math.PI*2); ctx.fill(); ctx.stroke(); }
+    else if (n === 'hot_soup') { dot('#e04f26', '#9e2e10', 0.38); ctx.fillStyle = '#fff0cf'; ctx.beginPath(); ctx.arc(x-3, y-3, size*0.09, 0, Math.PI*2); ctx.fill(); }
+    else if (n === 'burnt_soup') dot('#33241c', '#0f0d0c', 0.36);
   }
 
   function drawChefOnCtx(c, profile, x, y, r, dirX = 0, dirY = 1, holding = null, step = 0, showArrow = false) {
@@ -1821,6 +2718,12 @@
     }
 
     for (const s of stations) drawStation(s, highlightMap.has(s), highlightMap.get(s) || '');
+    for (const m of messes) {
+      ctx.fillStyle = 'rgba(130, 88, 42, 0.56)';
+      ctx.beginPath(); ctx.ellipse(offX + m.x * tile, offY + m.y * tile, m.r * tile, m.r * 0.68 * tile, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(185, 130, 68, 0.35)';
+      ctx.beginPath(); ctx.arc(offX + (m.x - 0.08) * tile, offY + (m.y - 0.06) * tile, m.r * 0.35 * tile, 0, Math.PI * 2); ctx.fill();
+    }
     for (const c of customers) drawCustomer(c);
 
     const sortedPlayers = [...players].sort((a, b) => a.y - b.y);
@@ -1828,12 +2731,48 @@
       const prof = profiles[p.idx];
       const px = offX + p.x * tile, py = offY + p.y * tile;
       drawChefOnCtx(ctx, prof, px, py, tile*0.34, p.dirX, p.dirY, p.holding, p.stepPhase, true);
+      if (p.carryingStation) {
+        const iconMap = { table: '🪑', counter: '🟫', stove: '🔥', chop: '🔪', sink: '🫧', trash: '🗑', plates: '🍽️' };
+        const ic = p.carryingStation.type.startsWith('crate_') ? '📦' : (iconMap[p.carryingStation.type] || '📦');
+        const mx = px, my = py - tile * 0.56 + Math.sin(p.stepPhase) * 2.5;
+        ctx.fillStyle = 'rgba(255, 244, 214, 0.96)'; ctx.strokeStyle = '#d4961c'; ctx.lineWidth = 2.5;
+        roundRect(ctx, mx - tile*0.24, my - tile*0.22, tile*0.48, tile*0.44, 8); ctx.fill(); ctx.stroke();
+        ctx.font = `${Math.round(tile*0.27)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(ic, mx, my + 1);
+      }
       ctx.font = `800 ${Math.max(10, Math.round(tile*0.165))}px sans-serif`;
       const lbl = prof.name || `Şef ${p.idx + 1}`;
       const tw = ctx.measureText(lbl).width + 10;
-      ctx.fillStyle = 'rgba(32, 20, 12, 0.78)'; roundRect(ctx, px - tw/2, py - tile*0.88, tw, 17, 6); ctx.fill();
+      const ny = p.carryingStation ? py - tile * 1.15 : py - tile * 0.88;
+      ctx.fillStyle = 'rgba(32, 20, 12, 0.78)'; roundRect(ctx, px - tw/2, ny, tw, 17, 6); ctx.fill();
       ctx.fillStyle = '#fff5e6'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(lbl, px, py - tile*0.88 + 8.5);
+      ctx.fillText(lbl, px, ny + 8.5);
+    }
+
+    if (netActive && (arrangeMode || state === 'prep')) {
+      const now = performance.now();
+      for (const [id, rc] of remoteCursors.entries()) {
+        if (!rc || !rc.active || now - rc.ts > 4500) continue;
+        const cx = offX + rc.x * tile, cy = offY + rc.y * tile;
+        ctx.save();
+        ctx.fillStyle = rc.color || '#2f7ec4';
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + 12, cy + 9);
+        ctx.lineTo(cx + 5, cy + 10);
+        ctx.lineTo(cx + 4, cy + 16);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.font = '800 10.5px sans-serif';
+        const nm = rc.name || `Şef ${rc.slot + 1}`;
+        const nw = ctx.measureText(nm).width + 10;
+        ctx.fillStyle = rc.color || '#2f7ec4';
+        roundRect(ctx, cx + 10, cy + 12, nw, 17, 6); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(nm, cx + 10 + nw/2, cy + 20.5);
+        ctx.restore();
+      }
     }
 
     for (const pt of particles) {
@@ -1862,10 +2801,10 @@
       timerEl.textContent = '∞ Pratik';
       startBtn.style.display = 'inline-block';
       startBtn.textContent = '🔥 Gün 1 Hazırlık';
-      document.getElementById('hudServed').textContent = `⭐ ${masteredRecipes.size}/${RECIPES.length}`;
+      document.getElementById('hudServed').textContent = `⭐ ${masteredRecipes.size}/${activeThemeRecipes().length}`;
     } else if (state === 'prep') {
       const cfg = getDayConfig(day, playerCount);
-      dayEl.className = 'hud-pill lobby'; dayEl.textContent = `🛠️ Gün ${day} Hazırlık`;
+      dayEl.className = 'hud-pill lobby'; dayEl.textContent = `🛠️ Gün ${day}/${maxDays} Hazırlık`;
       timerEl.textContent = 'ENTER';
       startBtn.style.display = 'inline-block';
       startBtn.textContent = `🔥 Gün ${day} Başlat (Enter)`;
@@ -1873,7 +2812,7 @@
     } else {
       const cfg = getDayConfig(day, playerCount);
       const m = Math.floor(timeLeft / 60), s = Math.floor(timeLeft % 60);
-      dayEl.className = 'hud-pill day'; dayEl.textContent = `📅 Gün ${day} · ${cfg.label}`;
+      dayEl.className = 'hud-pill day'; dayEl.textContent = `📅 Gün ${day}/${maxDays} · ${cfg.label}`;
       timerEl.textContent = `⏱️ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
       startBtn.style.display = 'none';
       document.getElementById('hudServed').textContent = `🍽️ ${dayServed}/${cfg.target}`;
@@ -1892,7 +2831,7 @@
 
   function renderRecipeBar() {
     const bar = document.getElementById('recipeBar'); bar.innerHTML = '';
-    const list = (state === 'lobby' || state === 'menu') ? RECIPES : availableRecipes(day);
+    const list = (state === 'lobby' || state === 'menu') ? activeThemeRecipes() : availableRecipes(day);
     for (const r of list) {
       const el = document.createElement('button');
       el.className = 'recipe-chip' + (selectedPracticeRecipeId === r.id && state === 'lobby' ? ' selected' : '') + (masteredRecipes.has(r.id) ? ' mastered' : '');
@@ -1921,18 +2860,29 @@
   }
 
   let returnStateAfterRecipes = 'lobby';
+  function renderRecipeModalGrid() {
+    const grid = document.getElementById('recipeGrid'); grid.innerHTML = '';
+    const list = recipeFilter === 'all' ? RECIPES : RECIPES.filter(r => r.category === recipeFilter);
+    const catMap = { burger: '🍔 Burger', pizza: '🍕 Pizza', corba: '🍲 Çorba', sandvic: '🥪 Sandviç' };
+    for (const r of list) {
+      const card = document.createElement('div');
+      card.className = 'recipe-card' + (r.id === selectedPracticeRecipeId ? ' active' : '');
+      card.innerHTML = `<div class="recipe-card-head"><h3>${r.icon} ${r.name}</h3><span class="recipe-tag">${catMap[r.category] || ''} · Gün ${r.minDay}+ · ${r.price}🪙</span></div><ol class="recipe-steps-list">${r.steps.map(s => `<li>${s}</li>`).join('')}</ol>`;
+      card.addEventListener('click', () => {
+        selectedPracticeRecipeId = r.id;
+        renderRecipeBar();
+        if (returnStateAfterRecipes === 'lobby') { closeRecipes(); updatePracticeGuide(); }
+      });
+      grid.appendChild(card);
+    }
+    document.querySelectorAll('#recipeFilterTabs .theme-chip').forEach(b => b.classList.toggle('active', b.dataset.rf === recipeFilter));
+  }
   function openRecipes() {
     returnStateAfterRecipes = state;
     if (state === 'playing') state = 'paused';
     hideAllOverlays();
-    const grid = document.getElementById('recipeGrid'); grid.innerHTML = '';
-    for (const r of RECIPES) {
-      const card = document.createElement('div');
-      card.className = 'recipe-card' + (r.id === selectedPracticeRecipeId ? ' active' : '');
-      card.innerHTML = `<div class="recipe-card-head"><h3>${r.icon} ${r.name}</h3><span class="recipe-tag">Gün ${r.minDay}+ · ${r.price}🪙</span></div><ol class="recipe-steps-list">${r.steps.map(s => `<li>${s}</li>`).join('')}</ol>`;
-      card.addEventListener('click', () => { selectedPracticeRecipeId = r.id; renderRecipeBar(); if (returnStateAfterRecipes === 'lobby') { closeRecipes(); updatePracticeGuide(); } });
-      grid.appendChild(card);
-    }
+    recipeFilter = menuTheme === 'mixed' ? 'all' : menuTheme;
+    renderRecipeModalGrid();
     document.getElementById('recipeOverlay').classList.remove('hidden');
   }
   function closeRecipes() {
@@ -2004,13 +2954,80 @@
     });
   });
 
+  function toggleFullscreen() {
+    const doc = document;
+    const isFS = !!(doc.fullscreenElement || doc.webkitFullscreenElement);
+    if (!isFS) {
+      const el = doc.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      if (req) {
+        Promise.resolve(req.call(el)).then(() => {
+          if (screen.orientation && screen.orientation.lock) {
+            screen.orientation.lock('landscape').catch(() => {});
+          }
+          setTimeout(resize, 150);
+          showToast('Tam ekran modu açıldı!');
+        }).catch(() => showToast('Tam ekran tarayıcı tarafından engellendi.'));
+      } else {
+        showToast('Bu cihazda tam ekran desteklenmiyor.');
+      }
+    } else {
+      const ex = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+      if (ex) Promise.resolve(ex.call(doc)).then(() => setTimeout(resize, 150)).catch(() => {});
+    }
+  }
+  document.getElementById('btnFullscreen').addEventListener('click', () => { sfx.unlock(); toggleFullscreen(); });
+  document.getElementById('btnMenuFullscreen').addEventListener('click', () => { sfx.unlock(); toggleFullscreen(); });
+  document.getElementById('btnRotateFullscreen').addEventListener('click', () => { sfx.unlock(); toggleFullscreen(); });
+  document.getElementById('btnRotateClose').addEventListener('click', () => {
+    document.getElementById('rotateHint').classList.remove('eligible');
+  });
+  if (touchEnabled) document.getElementById('rotateHint').classList.add('eligible');
+
+  document.querySelectorAll('#menuThemeRow .theme-chip').forEach(b => {
+    b.addEventListener('click', () => {
+      menuTheme = b.dataset.theme;
+      syncThemeButtons();
+      const tr = activeThemeRecipes();
+      if (tr.length) selectedPracticeRecipeId = tr[0].id;
+      sfx.pickup();
+    });
+  });
+
+  document.querySelectorAll('#maxDaysRow .theme-chip').forEach(b => {
+    b.addEventListener('click', () => {
+      maxDays = Number(b.dataset.md);
+      syncMaxDaysButtons();
+      sfx.pickup();
+    });
+  });
+
+  document.querySelectorAll('#recipeFilterTabs .theme-chip').forEach(b => {
+    b.addEventListener('click', () => {
+      recipeFilter = b.dataset.rf;
+      renderRecipeModalGrid();
+      sfx.pickup();
+    });
+  });
+
   document.getElementById('btnArrange').addEventListener('click', () => {
     if (state !== 'playing' && state !== 'lobby' && state !== 'prep') return;
     arrangeMode = !arrangeMode;
+    if (!arrangeMode) {
+      for (const p of players) {
+        if (p.carryingStation) dropCarriedStation(p, Math.floor(p.x + p.dirX), Math.floor(p.y + p.dirY), true);
+      }
+      unstuckAllEntities(true);
+    }
     pickedStation = null;
     updateArrangeUI();
     if (!arrangeMode && state === 'playing') { saveRestaurantLayout(); showToast('Yeni mutfak düzeni kaydedildi!'); }
     sfx.pickup();
+  });
+
+  document.getElementById('btnPauseRestartDay').addEventListener('click', () => {
+    sfx.unlock();
+    restartCurrentDay();
   });
 
   document.getElementById('btnEnterLobby').addEventListener('click', () => { sfx.unlock(); enterLobby(); });
@@ -2048,9 +3065,13 @@
     saveProfiles(); renderCustomizationUI(); sfx.serve();
   });
 
-  document.getElementById('btnNextDay').addEventListener('click', () => { sfx.unlock(); startDay(day + 1); });
+  document.getElementById('btnNextDay').addEventListener('click', () => {
+    sfx.unlock();
+    if (day >= maxDays) startNewRun(true);
+    else startDay(day + 1);
+  });
   document.getElementById('btnBackLobbyFromDay').addEventListener('click', () => { sfx.unlock(); enterLobby(); });
-  document.getElementById('btnRestart').addEventListener('click', () => { sfx.unlock(); startNewRun(); });
+  document.getElementById('btnRestart').addEventListener('click', () => { sfx.unlock(); startNewRun(true); });
   document.getElementById('btnGoLobby').addEventListener('click', () => { sfx.unlock(); enterLobby(); });
   document.getElementById('btnMenuTop').addEventListener('click', () => {
     state = 'menu'; arrangeMode = false; updateArrangeUI();
@@ -2083,11 +3104,20 @@
   });
 
   // Canvas pointer: Arrange Mode OR Click-to-walk/interact
+  let lastCursorSend = 0;
   canvas.addEventListener('pointermove', (e) => {
     const rect = canvas.getBoundingClientRect();
-    const c = Math.floor((e.clientX - rect.left - offX) / tile);
-    const r = Math.floor((e.clientY - rect.top - offY) / tile);
+    const gx = (e.clientX - rect.left - offX) / tile;
+    const gy = (e.clientY - rect.top - offY) / tile;
+    const c = Math.floor(gx), r = Math.floor(gy);
     hoverTile = (c >= 0 && r >= 0 && c < COLS && r < ROWS) ? { c, r } : null;
+    if (netActive && (arrangeMode || state === 'prep') && netWS && netWS.readyState === WebSocket.OPEN) {
+      const now = performance.now();
+      if (now - lastCursorSend > 60) {
+        lastCursorSend = now;
+        netWS.send(JSON.stringify({ type: 'cursor', cursor: { x: gx, y: gy, active: !!hoverTile } }));
+      }
+    }
   });
 
   canvas.addEventListener('pointerdown', (e) => {
@@ -2100,28 +3130,29 @@
     if (c < 0 || r < 0 || c >= COLS || r >= ROWS) return;
 
     if (arrangeMode) {
+      const me = players[netActive ? netMySlot : 0];
+      if (!me) return;
       const target = stations.find(s => s.col === c && s.row === r);
-      if (!pickedStation) {
+      if (netActive && !netIsHost && netWS && netWS.readyState === WebSocket.OPEN) {
+        netWS.send(JSON.stringify({ type: 'action', action: { type: me.carryingStation ? 'arrange_drop' : 'arrange_pick', col: c, row: r } }));
+        return;
+      }
+      if (!me.carryingStation) {
         if (target && !['wardrobe', 'recipe_book', 'start_door'].includes(target.type)) {
-          pickedStation = target; sfx.pickup();
+          pickupStationForCarry(me, target);
         }
       } else {
         if (!target) {
-          // Avoid blocking the entrance door tile
-          if ((state === 'playing' || state === 'prep') && c === COLS - 1 && r === ROWS - 1) {
-            sfx.error(); showToast('Giriş kapısı kapatılamaz!'); return;
-          }
-          pickedStation.col = c; pickedStation.row = r;
-          pickedStation = null; sfx.drop();
-          if (state === 'playing' || state === 'prep') saveRestaurantLayout();
-        } else if (target === pickedStation) {
-          pickedStation = null; sfx.drop();
+          dropCarriedStation(me, c, r, false);
         } else {
-          // Swap positions!
           const tc = target.col, tr = target.row;
-          target.col = pickedStation.col; target.row = pickedStation.row;
-          pickedStation.col = tc; pickedStation.row = tr;
-          pickedStation = null; sfx.drop();
+          const oldCol = me.carryingStation.col, oldRow = me.carryingStation.row;
+          target.col = oldCol; target.row = oldRow;
+          const placed = { ...me.carryingStation, col: tc, row: tr };
+          stations.push(placed);
+          me.carryingStation = null;
+          sfx.drop();
+          unstuckAllEntities(true);
           if (state === 'playing' || state === 'prep') saveRestaurantLayout();
         }
       }
@@ -2153,6 +3184,9 @@
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
     if (!keys[e.code] && state === 'prep' && (e.code === 'Enter' || e.code === 'NumpadEnter')) {
       sfx.unlock(); beginDayService(); return;
+    }
+    if (!keys[e.code] && arrangeMode && (e.code === 'KeyE' || e.code === 'Space')) {
+      sfx.unlock(); const me = players[netActive ? netMySlot : 0]; if (me) interact(me); return;
     }
     if (!keys[e.code] && (state === 'playing' || state === 'lobby')) {
       sfx.unlock();
@@ -2252,17 +3286,33 @@
           p.x = msg.state.x; p.y = msg.state.y;
           p.dirX = msg.state.dirX; p.dirY = msg.state.dirY;
           p.holding = msg.state.holding || null;
+          p.carryingStation = msg.state.carryingStation || null;
           p.stepPhase = msg.state.stepPhase || 0;
+        }
+      } else if (msg.type === 'cursor') {
+        if (msg.id !== netMyId && msg.cursor) {
+          remoteCursors.set(msg.id, {
+            slot: msg.slot, name: msg.name, color: msg.color,
+            x: msg.cursor.x, y: msg.cursor.y, active: msg.cursor.active,
+            ts: performance.now(),
+          });
         }
       } else if (msg.type === 'world_state' && !netIsHost) {
         applyWorldSnapshot(msg.world);
       } else if (msg.type === 'remote_action' && netIsHost) {
         const p = players[msg.slot];
-        if (!p) return;
-        if (msg.action && msg.action.type === 'interact') {
+        if (!p || !msg.action) return;
+        if (msg.action.type === 'interact') {
           p.x = msg.action.x; p.y = msg.action.y;
           p.dirX = msg.action.dirX; p.dirY = msg.action.dirY;
           interact(p);
+        } else if (msg.action.type === 'arrange_pick') {
+          const target = stations.find(s => s.col === msg.action.col && s.row === msg.action.row);
+          if (target) pickupStationForCarry(p, target);
+        } else if (msg.action.type === 'arrange_drop') {
+          dropCarriedStation(p, msg.action.col, msg.action.row, false);
+        } else if (msg.action.type === 'restart_day') {
+          restartCurrentDay();
         }
       }
     };
@@ -2308,6 +3358,10 @@
     if (typeof w.lives === 'number') lives = w.lives;
     if (typeof w.timeLeft === 'number') timeLeft = w.timeLeft;
     if (typeof w.dayServed === 'number') dayServed = w.dayServed;
+    if (w.menuTheme && w.menuTheme !== menuTheme) { menuTheme = w.menuTheme; syncThemeButtons(); }
+    if (typeof w.maxDays === 'number') { maxDays = w.maxDays; syncMaxDaysButtons(); }
+    if (typeof w.platesStock === 'number') platesStock = w.platesStock;
+    if (Array.isArray(w.messes)) messes = w.messes;
     if (Array.isArray(w.stations)) stations = w.stations;
     if (Array.isArray(w.customers)) {
       customers = w.customers.map(c => ({
@@ -2325,6 +3379,7 @@
           players[i].x = wp.x; players[i].y = wp.y;
           players[i].dirX = wp.dirX; players[i].dirY = wp.dirY;
           players[i].holding = wp.holding || null;
+          players[i].carryingStation = wp.carryingStation || null;
           players[i].stepPhase = wp.stepPhase || 0;
         }
       });
@@ -2341,14 +3396,14 @@
     if (me) {
       netWS.send(JSON.stringify({
         type: 'player_state',
-        state: { x: me.x, y: me.y, dirX: me.dirX, dirY: me.dirY, holding: me.holding, stepPhase: me.stepPhase },
+        state: { x: me.x, y: me.y, dirX: me.dirX, dirY: me.dirY, holding: me.holding, carryingStation: me.carryingStation, stepPhase: me.stepPhase },
       }));
     }
     if (netIsHost) {
       netWS.send(JSON.stringify({
         type: 'world_state',
         world: {
-          state, arrangeMode, day, coins, lives, timeLeft, dayServed,
+          state, arrangeMode, day, maxDays, platesStock, messes, coins, lives, timeLeft, dayServed, menuTheme,
           stations,
           customers: customers.map(c => ({
             id: c.id, status: c.status, x: c.x, y: c.y,
@@ -2356,7 +3411,7 @@
             color: c.color, skin: c.skin, bounce: c.bounce,
             tc: c.table.col, tr: c.table.row, recipeId: c.recipe.id,
           })),
-          players: players.map(p => ({ x: p.x, y: p.y, dirX: p.dirX, dirY: p.dirY, holding: p.holding, stepPhase: p.stepPhase })),
+          players: players.map(p => ({ x: p.x, y: p.y, dirX: p.dirX, dirY: p.dirY, holding: p.holding, carryingStation: p.carryingStation, stepPhase: p.stepPhase })),
         },
       }));
     }
@@ -2367,7 +3422,7 @@
     sfx.unlock();
     const password = document.getElementById('createRoomPass').value;
     connectWS(() => {
-      netWS.send(JSON.stringify({ type: 'create', password, profile: profiles[0] }));
+      netWS.send(JSON.stringify({ type: 'create', password, menuTheme, profile: profiles[0] }));
     });
   });
 
@@ -2434,7 +3489,7 @@
 
   window.addEventListener('load', () => {
     if (rafId) cancelAnimationFrame(rafId);
-    resize(); resetPlayers(true); renderRecipeBar(); updateHUD();
+    resize(); renderSaveSlotsUI(); syncThemeButtons(); syncMaxDaysButtons(); resetPlayers(true); renderRecipeBar(); updateHUD();
     rafId = requestAnimationFrame(loop);
   });
 })();
