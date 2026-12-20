@@ -1883,7 +1883,6 @@
     const cfg = getDayConfig(day, playerCount);
 
     if (!isLobby && !isPrep && !arrangeMode) {
-      timeLeft = Math.max(0, timeLeft - dt);
       spawnTimer -= dt;
       if (spawnTimer <= 0) {
         spawnCustomer();
@@ -2084,11 +2083,9 @@
         }
       }
 
-      const activeEatingOrWaiting = customers.some(c => c.status !== 'leaving');
-      if (dayServed >= cfg.target && !activeEatingOrWaiting) triggerDayEnd();
-      else if (timeLeft <= 0) {
-        if (dayServed >= Math.ceil(cfg.target * 0.7)) triggerDayEnd();
-        else triggerGameOver();
+      if (daySpawned >= cfg.target && customers.length === 0 && lives > 0) {
+        triggerDayEnd();
+        return;
       }
     }
 
@@ -2811,9 +2808,9 @@
       document.getElementById('hudServed').textContent = `🎯 ${cfg.target} müşteri`;
     } else {
       const cfg = getDayConfig(day, playerCount);
-      const m = Math.floor(timeLeft / 60), s = Math.floor(timeLeft % 60);
+      const remaining = Math.max(0, (cfg.target - daySpawned) + customers.length);
       dayEl.className = 'hud-pill day'; dayEl.textContent = `📅 Gün ${day}/${maxDays} · ${cfg.label}`;
-      timerEl.textContent = `⏱️ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      timerEl.textContent = `🚶 Kalan: ${remaining}`;
       startBtn.style.display = 'none';
       document.getElementById('hudServed').textContent = `🍽️ ${dayServed}/${cfg.target}`;
     }
