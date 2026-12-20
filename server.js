@@ -9,7 +9,7 @@ const wss = new WebSocket.Server({ server });
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-// rooms: Map<code, { code, password, hostId, maxPlayers, players: Map<id, { ws, slot, profile, state }>, world }>
+// rooms: Map<code, { code, password, hostId, maxPlayers, menuTheme, players: Map<id, { ws, slot, profile, state }>, world }>
 const rooms = new Map();
 
 function makeCode() {
@@ -39,6 +39,7 @@ function roomSummary(room) {
     code: room.code,
     hasPassword: Boolean(room.password),
     hostId: room.hostId,
+    menuTheme: room.menuTheme || 'burger',
     count: room.players.size,
     maxPlayers: room.maxPlayers,
     players: [...room.players.entries()].map(([id, p]) => ({
@@ -68,6 +69,7 @@ wss.on('connection', (ws) => {
         password,
         hostId: myId,
         maxPlayers: 4,
+        menuTheme: ['burger', 'pizza', 'mixed'].includes(data.menuTheme) ? data.menuTheme : 'burger',
         players: new Map(),
         world: null,
       };
@@ -119,11 +121,17 @@ wss.on('connection', (ws) => {
       me.profile = data.profile;
       broadcast(room, { type: 'room_update', room: roomSummary(room) });
     } else if (data.type === 'player_state') {
+      // Includes x, y, dirX, dirY, holding, stepPhase, carryingStation, cursor
       me.state = data.state;
       broadcast(room, { type: 'player_state', id: myId, slot: me.slot, state: data.state }, myId);
+    } else if (data.type === 'cursor') {
+      if (!me.state) me.state = {};
+      me.state.cursor = data.cursor;
+      broadcast(room, { type: 'cursor', id: myId, slot: me.slot, name: me.profile?.name || `Şef ${me.slot + 1}`, color: me.profile?.apron || '#e05336', cursor: data.cursor }, myId);
     } else if (data.type === 'world_state' && myId === room.hostId) {
-      // Host is authoritative for stations, customers, coins, timer, day, lives, state
+      // Host is authoritative for stations, customers, coins, timer, day, lives, state, menuTheme
       room.world = data.world;
+      if (data.world && data.world.menuTheme) room.menuTheme = data.world.menuTheme;
       broadcast(room, { type: 'world_state', world: data.world }, myId);
     } else if (data.type === 'action') {
       // Guest sends interact / arrange actions to Host so everything stays 100% synced
@@ -160,5 +168,5 @@ wss.on('connection', (ws) => {
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => {
-  console.log(`Tabakla! Online v2 çalışıyor: http://localhost:${PORT}`);
+  console.log(`Tabakla! Online v3 çalışıyor: http://localhost:${PORT}`);
 });
